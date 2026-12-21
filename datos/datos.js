@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797834016729,
+  "version": 1797834339198,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -186,8 +186,32 @@ window.DATOS = {
     {
       "titulo": "fotito de tu casita",
       "fecha": "",
-      "texto": "no recordaba esta casita, te quedo muy wonita mol`",
+      "texto": "no recordaba esta casita, te quedo muy wonita mol",
       "foto": "fotos/ac585b50d36f5540.jpg"
+    },
+    {
+      "titulo": "siempre a tu lado",
+      "fecha": "",
+      "texto": "no impolta a donde vayas siempre buscare la forma de estar a tu lado miamor \n\n(JAJSHAS la encore)",
+      "foto": "fotos/4a9b057d95ca7164.jpg"
+    },
+    {
+      "titulo": "una de nuestras contrucciones",
+      "fecha": "",
+      "texto": "ira ke rosa quedo todo por tu kulpa wawa, yo solo les ponia piedra y sha noonono",
+      "foto": "fotos/3ac7594df3a2fd83.jpg"
+    },
+    {
+      "titulo": "otia...",
+      "fecha": "",
+      "texto": "creo que no deberia tener eto pelo no pude dejar pasar la opotunidad\n\nestabas muy linda ese dia mol, espero no te preocupe lo que paso ese dia aun, teamo muzooo",
+      "foto": "fotos/07003627172e417f.jpg"
+    },
+    {
+      "titulo": "mi mujer",
+      "fecha": "",
+      "texto": "miren esa belleza, como es posible ke se mi novia dio mio....\n\nere todo para mi koyazon",
+      "foto": "fotos/edd23dfff212da4c.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
