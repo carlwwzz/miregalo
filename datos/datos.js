@@ -1,9 +1,9 @@
 window.DATOS = {
-  "version": 1797827269056,
+  "version": 1797828532514,
   "regalo": false,
-  "de": "Tu nombre",
-  "para": "Mi amor",
-  "fecha": "2025-01-01",
+  "de": "pollito",
+  "para": "wawita",
+  "fecha": "2025-12-31",
   "musica": "",
   "carta": "Hice este rinconcito para guardar todo lo que hemos vivido.\n\nCada página tiene un pedacito de nosotros, y todavía quedan muchas por llenar.\n\nTe amo.",
   "suyas": [
@@ -83,9 +83,9 @@ window.DATOS = {
   "recuerdos": [
     {
       "titulo": "El día que nos conocimos",
-      "fecha": "2025-01-01",
-      "texto": "Escribe aquí cómo fue ese día, qué pensaste al verla y qué no le has contado todavía.",
-      "foto": ""
+      "fecha": "2025-10-19",
+      "texto": "ese dia conoci a la persona mas importante de mi vida,  y no sabia para nada lo afortunado que era de poder intercambiar palabras y risas contigo.\n\nhasta el dia de hoy sigo agradeciendole a ese yo del pasado que se le ocurrio entrar a ese grupo de DC. ",
+      "foto": "fotos/674033810da82aba.jpg"
     },
     {
       "titulo": "Nuestra primera cita",
