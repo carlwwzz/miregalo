@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797829247042,
+  "version": 1797829681550,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -96,7 +96,7 @@ window.DATOS = {
     {
       "titulo": "Mi momento favorito",
       "fecha": "2025-08-20",
-      "texto": "Ese instante que repetirías mil veces.",
+      "texto": "AMO escuchar tu voz, para mi no solo es la mas linda que he escuchado, tambien la unica que me hace sentir seguro y feliz.\n\nme olvido de todo solo con conversar y escuchar tus respuespuestas, risas y cuando te esfuerzas mucho para pronunciar bien una palabra o una frase que no pudiste decir correctamente en el momento\n\nmi parte favorita de escuchar tu voz es cuando de alguna manera me hace pensar que estoy cerca de ti, apesar de vivir tan lejos.\n\nteamo muzo wawita\n\n",
       "foto": "fotos/95fa7a938b030e09.jpg"
     },
     {
