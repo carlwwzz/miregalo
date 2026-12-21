@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797833673153,
+  "version": 1797833761428,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -164,6 +164,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "no mol me desapareci ayiuda ",
       "foto": "fotos/f447843e8752a9d6.jpg"
+    },
+    {
+      "titulo": "un mal momento",
+      "fecha": "",
+      "texto": "la wawa sabe hacer magia JDHASD\n\nun momento dificil pero aun asi encontrabas ",
+      "foto": "fotos/071ce42cf7226f85.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
