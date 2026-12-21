@@ -15,6 +15,24 @@ button.cancion::before{content:'▶'}
 button.cancion.sonando::before{content:'❚❚'}
 .disco{display:flex;flex-direction:column;align-items:center;gap:8px}
 </style>
+<style>
+/* Libro: siempre dos hojas, también en el celular */
+#sec-libro{padding-left:10px;padding-right:10px;overflow-x:clip}
+#escena{perspective:none}
+#escena .libro{width:min(720px,100%);aspect-ratio:6/4.3;container-type:inline-size;perspective:1800px}
+#escena .hoja{left:50%;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
+#escena .cara{transform:rotateY(0deg) translateZ(1px);padding:clamp(9px,3cqw,22px);gap:clamp(6px,1.6cqw,12px)}
+#escena .cara.atras{transform:rotateY(180deg) translateZ(1px)}
+#escena .cara h2{font-size:clamp(20px,6.8cqw,50px);line-height:1.1}
+#escena .cara h3{font-size:clamp(13px,3cqw,20px);line-height:1.2}
+#escena .cara small{font-size:clamp(9px,1.8cqw,13px)}
+#escena .cara .texto{font-size:clamp(11px,2cqw,14px);line-height:1.45;min-height:0;flex:0 1 auto}
+#escena .cara .polar{padding:clamp(5px,1.4cqw,10px);flex:none}
+#escena .tapa-libro .script{font-size:clamp(24px,6.4cqw,46px)}
+#escena .tapa-libro{font-size:clamp(12px,2.2cqw,16px)}
+@media (max-width:600px){#escena .libro{aspect-ratio:6/5.8}}
+#vcont .polar{margin:auto;max-width:320px}#vcont .texto{font-size:16px;overflow:visible}
+</style>
 </head>
 <body class="cerrado">
 <canvas id="fx"></canvas>
@@ -38,6 +56,7 @@ button.cancion.sonando::before{content:'❚❚'}
 <main>
 <section id="sec-libro" class="pagina" hidden><h2>Nuestro libro</h2><p class="sub">Toca la página o desliza para pasarla</p>
   <div class="escena" id="escena"><div class="libro" id="libro"></div></div>
+  <div style="text-align:center;margin-top:20px"><button type="button" class="btn" id="leer" hidden>🔍 Leer en grande</button></div>
   <div class="controles"><button class="btn suave" id="ant">← Atrás</button><span id="num"></span><button class="btn suave" id="sig">Siguiente →</button></div>
 </section>
 <section id="sec-fotos" class="pagina" hidden><h2>Muro de recuerdos</h2><p class="sub">Toca una foto para verla grande</p><div class="muro" id="muro"></div>
@@ -98,6 +117,6 @@ button.cancion.sonando::before{content:'❚❚'}
 </dialog>
 
 <script src="datos/datos.js"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>
