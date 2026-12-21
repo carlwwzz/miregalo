@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797832102522,
+  "version": 1797832511934,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -147,6 +147,31 @@ window.DATOS = {
     {
       "titulo": "Dibujo 3",
       "foto": "dibujos/4bbf3443d65865c5.jpg"
+    }
+  ],
+  "albumes": [
+    {
+      "titulo": "Carpeta 1",
+      "fotos": [
+        {
+          "foto": "fotos/1b5db305da6d3948.jpg"
+        },
+        {
+          "foto": "fotos/f7d51ce63d601804.jpg"
+        },
+        {
+          "foto": "fotos/e6cf64d1cab479f2.jpg"
+        },
+        {
+          "foto": "fotos/e6cf64d1cab479f2.jpg"
+        },
+        {
+          "foto": "fotos/708b46d33b6a9d68.jpg"
+        },
+        {
+          "foto": "fotos/819c14d4bcb306b1.jpg"
+        }
+      ]
     }
   ]
 };
