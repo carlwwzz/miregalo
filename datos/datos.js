@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797830148509,
+  "version": 1797831112302,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -104,5 +104,19 @@ window.DATOS = {
   "razones": "Tu risa\nComo me miras\nLo bien que me haces sentir\nQue contigo hasta lo aburrido es divertido\nTu forma de cuidar a los demás",
   "cupones": "Vale por un abrazo eterno\nVale por una cena preparada por mí\nVale por una tarde de películas que tú eliges\nVale por un masaje\nVale por ganar una discusión\nVale por un helado sorpresa",
   "suenos": "Ver un amanecer juntos\nViajar a un lugar nuevo\nCocinar una receta difícil\nTomarnos una foto cada aniversario",
-  "canciones": "Nuestra canción |\nLa que me recuerda a ti |"
+  "canciones": "Nuestra canción |\nLa que me recuerda a ti |",
+  "dibujos": [
+    {
+      "titulo": "Dibujo 1",
+      "foto": "dibujos/bbc5159a7cad1e25.jpg"
+    },
+    {
+      "titulo": "Dibujo 2",
+      "foto": "dibujos/7362b796e494e5f5.jpg"
+    },
+    {
+      "titulo": "Dibujo 3",
+      "foto": "dibujos/4bbf3443d65865c5.jpg"
+    }
+  ]
 };
