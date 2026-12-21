@@ -18,6 +18,47 @@ const log=$('#chat-log'),texto=$('#chat-texto'),estado=$('#chat-estado');
 const bajar=()=>{log.scrollTop=log.scrollHeight};
 let escuchas=[],perfiles={},ultimo=null;
 
+const audios=new Map();
+
+/* Fotos y audios: van dentro del mensaje, comprimidos (Firestore admite hasta 1 MB por mensaje) */
+function enviar(extra){
+  if(!auth.currentUser)return Promise.resolve();estado.textContent='';
+  return addDoc(collection(db,'chat'),{de:miCorreo(),texto:'',cuando:serverTimestamp(),...extra})
+    .catch(e=>{estado.textContent=e.code==='permission-denied'?'No se envió: actualiza las reglas en Firebase.':'No se envió. Inténtalo de nuevo.';throw e});
+}
+async function comprimir(f){
+  const b=await createImageBitmap(f);let lado=1280,q=.8,url;
+  do{const k=Math.min(1,lado/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,b.width*k);c.height=Math.max(1,b.height*k);
+    const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);url=c.toDataURL('image/jpeg',q);lado*=.8;q-=.05}
+  while(url.length>500000&&lado>300);
+  return url;
+}
+$('#chat-foto').onchange=async e=>{const fotos=[...e.target.files];e.target.value='';
+  for(const f of fotos){let imagen;try{imagen=await comprimir(f)}catch(x){estado.textContent='No pude leer esa imagen. Prueba con JPG o PNG.';continue}
+    enviar({imagen}).catch(()=>{})}};
+
+let grabacion=null,pidiendo=false;
+function terminar(mandar){if(!grabacion)return;grabacion.mandar=mandar;if(grabacion.rec.state!=='inactive')grabacion.rec.stop()}
+$('#chat-mic').onclick=async()=>{
+  if(grabacion||pidiendo)return;pidiendo=true;estado.textContent='';
+  try{
+    const flujo=await navigator.mediaDevices.getUserMedia({audio:true}),usuario=auth.currentUser;
+    const tipo=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/mp4'].find(t=>MediaRecorder.isTypeSupported(t));
+    const rec=new MediaRecorder(flujo,{...(tipo&&{mimeType:tipo}),audioBitsPerSecond:32000}),partes=[];let peso=0,seg=0;
+    const g=grabacion={rec,mandar:false};
+    const reloj=setInterval(()=>{seg++;$('#grab-tiempo').textContent='0:'+String(seg).padStart(2,'0');if(seg>=59)terminar(true)},1000);
+    rec.ondataavailable=e=>{partes.push(e.data);peso+=e.data.size;if(peso>550000)terminar(true)};
+    rec.onstop=()=>{clearInterval(reloj);flujo.getTracks().forEach(t=>t.stop());grabacion=null;$('#chat-grabando').hidden=true;$('#chat-enviar').hidden=false;
+      if(!g.mandar||auth.currentUser!==usuario)return;
+      const r=new FileReader();r.onload=()=>{const audio=r.result;
+        if(audio.length>900000){estado.textContent='El audio quedó muy pesado. Graba uno más corto.';return}enviar({audio}).catch(()=>{})};
+      r.readAsDataURL(new Blob(partes,{type:(rec.mimeType||'audio/webm').split(';')[0]}))};
+    $('#grab-tiempo').textContent='0:00';$('#chat-enviar').hidden=true;$('#chat-grabando').hidden=false;rec.start(1000);
+  }catch(x){estado.textContent='No pude usar el micrófono. Permite el acceso en tu navegador.'}
+  finally{pidiendo=false}
+};
+$('#grab-enviar').onclick=()=>terminar(true);$('#grab-cancelar').onclick=()=>terminar(false);
+
 /* Perfiles */
 const miCorreo=()=>auth.currentUser.email;
 function datos(correo){
@@ -60,7 +101,10 @@ function pintar(snap){
     const out=[],hoy=fecha.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
     if(hoy!==dia){dia=hoy;out.push(el('div','chat-dia',hoy))}
     const b=el('div','burbuja-chat'+(mio?' mio':''));
-    b.append(el('span',null,m.texto));
+    if(m.imagen){const i=el('img','chat-img');i.src=m.imagen;i.alt='Imagen';i.onload=bajar;
+      i.onclick=()=>{const g=el('img');g.src=m.imagen;g.alt='Imagen';$('#vcont').replaceChildren(g);$('#ventana').showModal()};b.append(i)}
+    if(m.audio){let a=audios.get(d.id);if(!a){a=el('audio');a.controls=true;a.preload='metadata';a.src=m.audio;audios.set(d.id,a)}b.append(a)}
+    if(m.texto)b.append(el('span',null,m.texto));
     const pie=el('small',null,fecha.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'})+(d.metadata.hasPendingWrites?' · enviando…':''));
     if(mio){const q=el('button',null,'Borrar');q.type='button';q.onclick=()=>{if(confirm('¿Borrar este mensaje para los dos?'))deleteDoc(doc(db,'chat',d.id)).catch(()=>alert('No se pudo borrar.'))};pie.append(q)}
     b.append(pie);
@@ -72,7 +116,7 @@ function pintar(snap){
 }
 
 onAuthStateChanged(auth,u=>{
-  escuchas.forEach(f=>f());escuchas=[];perfiles={};ultimo=null;
+  terminar(false);audios.clear();escuchas.forEach(f=>f());escuchas=[];perfiles={};ultimo=null;
   log.replaceChildren();estado.textContent='';
   $('#chat-entrar').hidden=!!u;$('#chat-caja').hidden=!u;
   $('#sec-chat').classList.toggle('dentro',!!u);
@@ -80,7 +124,7 @@ onAuthStateChanged(auth,u=>{
   cabecera();
   escuchas.push(onSnapshot(collection(db,'perfiles'),s=>{perfiles=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));if(ultimo)pintar(ultimo);else cabecera()},
     ()=>{estado.textContent='Para ver nombres y fotos, actualiza las reglas en Firebase.'}));
-  escuchas.push(onSnapshot(query(collection(db,'chat'),orderBy('cuando'),limitToLast(200)),{includeMetadataChanges:true},pintar,
+  escuchas.push(onSnapshot(query(collection(db,'chat'),orderBy('cuando'),limitToLast(80)),{includeMetadataChanges:true},pintar,
     e=>{estado.textContent=e.code==='permission-denied'?'Esta cuenta no tiene permiso. Revisa las reglas de Firestore.':'No se pudo cargar el chat. Revisa tu conexión y recarga.'}));
 });
 
