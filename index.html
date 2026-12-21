@@ -65,6 +65,15 @@ button.cancion.sonando::before{content:'❚❚'}
 #perfil-nombre{width:100%;font:inherit;font-size:16px;padding:12px 18px;border-radius:30px;border:2px solid var(--rosa1);color:var(--vino)}
 @media (max-width:600px){.chat-marco{height:calc(100dvh - 210px);min-height:380px}#sec-chat.dentro{padding:14px 8px 30px}}
 </style>
+<style>
+#chat-enviar[hidden],#chat-grabando[hidden]{display:none}
+.chat-marco #chat-enviar{gap:6px}#chat-adjunto,#chat-mic,#chat-caras{border:0;background:none;font-size:23px;padding:0;cursor:pointer;flex:none}
+#chat-texto{width:100%;padding:12px 14px}
+.chat-img{display:block;max-width:100%;width:230px;max-height:300px;object-fit:cover;border-radius:14px;margin:2px 0 4px;cursor:pointer}
+.burbuja-chat audio{display:block;width:220px;max-width:100%;height:40px}
+#chat-grabando{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#ffffffc7}
+#chat-grabando .btn{padding:11px 16px}
+</style>
 </head>
 <body class="cerrado">
 <canvas id="fx"></canvas>
@@ -96,8 +105,9 @@ button.cancion.sonando::before{content:'❚❚'}
     <div class="chat-marco">
       <div class="chat-cabeza"><div id="chat-otro"></div><button type="button" id="chat-yo" aria-label="Editar mi perfil" title="Editar mi perfil"></button></div>
       <div id="chat-log" aria-live="polite"></div>
+      <div id="chat-grabando" hidden><button type="button" class="btn suave" id="grab-cancelar">Cancelar</button><b>🔴 <span id="grab-tiempo">0:00</span></b><button type="button" class="btn" id="grab-enviar">Enviar audio</button></div>
       <div id="chat-emojis" hidden><button type="button">💗</button><button type="button">😘</button><button type="button">🥰</button><button type="button">🥺</button><button type="button">😂</button><button type="button">😭</button><button type="button">🌸</button><button type="button">✨</button></div>
-      <form id="chat-enviar"><button type="button" id="chat-caras" aria-label="Emojis">😊</button><input id="chat-texto" maxlength="1000" placeholder="Mensaje…" autocomplete="off" aria-label="Mensaje"><button class="btn" aria-label="Enviar">➤</button></form>
+      <form id="chat-enviar"><button type="button" id="chat-caras" aria-label="Emojis">😊</button><label id="chat-adjunto" title="Enviar imagen">🖼️<input type="file" id="chat-foto" accept="image/*" multiple hidden aria-label="Enviar imagen"></label><button type="button" id="chat-mic" aria-label="Grabar audio">🎤</button><input id="chat-texto" maxlength="1000" placeholder="Mensaje…" autocomplete="off" aria-label="Mensaje"><button class="btn" aria-label="Enviar">➤</button></form>
     </div>
     <p id="chat-estado" role="status"></p>
     <button type="button" class="btn suave" id="chat-salir">Cerrar sesión</button>
@@ -174,6 +184,6 @@ button.cancion.sonando::before{content:'❚❚'}
 
 <script src="datos/datos.js"></script>
 <script src="js/app.js?v=6"></script>
-<script type="module" src="js/chat.js?v=2"></script>
+<script type="module" src="js/chat.js?v=3"></script>
 </body>
 </html>
