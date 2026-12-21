@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797831994786,
+  "version": 1797832070792,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -116,6 +116,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "a mi no me mientes, te lo kelias comel...",
       "foto": "fotos/a5f5f2e0dc3f96c1.jpg"
+    },
+    {
+      "titulo": "XIAO MIRON ",
+      "fecha": "",
+      "texto": "zoi ese...\n\nokey solo contigo mailov ",
+      "foto": "fotos/47f724eca03f996a.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
