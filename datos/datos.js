@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797831915962,
+  "version": 1797831994786,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -110,6 +110,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "ame, esta fotito tuya de wawita me llego al corazon la primera vez que la vi, como se puede sen tan tierna y bella de wawita me muero...\n\nte recuerdo que para mi lo eres todo, y por su puesto que tambien eres mi motivo a vivir y seguir esforzandome por esa sonrisita tuya \n\n(aun sigues siendo una wawita ke no se te olvide <3)",
       "foto": "fotos/538e88ec3e76a665.jpg"
+    },
+    {
+      "titulo": "pollito papita",
+      "fecha": "",
+      "texto": "a mi no me mientes, te lo kelias comel...",
+      "foto": "fotos/a5f5f2e0dc3f96c1.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
