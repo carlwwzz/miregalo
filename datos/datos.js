@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797831463166,
+  "version": 1797831915962,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -104,6 +104,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "realmente me hace feliz pasar tiempo contigo jugando, se que muchas veces y actudo de forma inamdura contigo, y aun sigo trabajando en eso tristemente \n\npero quiero que sepas que nunca he dejado de querer jugar contigo en todo momento, me gustaria pasar mas tiempo solo contigo jugando y creando muchos recuerdos divertidos.\n\nespero me permitas seguir jugando contigo, teamo wawita.",
       "foto": "fotos/b100ab94f566edd4.jpg"
+    },
+    {
+      "titulo": "mi wawira preciosa <3",
+      "fecha": "",
+      "texto": "ame, esta fotito tuya de wawita me llego al corazon la primera vez que la vi, como se puede sen tan tierna y bella de wawita me muero...\n\nte recuerdo que para mi lo eres todo, y por su puesto que tambien eres mi motivo a vivir y seguir esforzandome por esa sonrisita tuya \n\n(aun sigues siendo una wawita ke no se te olvide <3)",
+      "foto": "fotos/538e88ec3e76a665.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
