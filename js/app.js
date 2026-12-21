@@ -44,7 +44,9 @@ function pintar(){
   document.querySelectorAll('.para').forEach(e=>e.textContent=D.para);
   armarLibro();
   $('#muro').replaceChildren(...D.recuerdos.map(r=>{const b=el('button','polar');b.append(imagen(r),el('div',null,r.titulo));b.onclick=()=>ventana(imagen(r),el('h2',null,r.titulo),el('p',null,r.texto));return b}));
-  $('#linea').replaceChildren(...[...D.recuerdos].sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(r=>{const h=el('div','hito');h.append(el('small',null,fechaBonita(r.fecha)),el('h3',null,r.titulo));return h}));
+  $('#dibujos').replaceChildren(...D.dibujos.map(d=>{const b=el('button','polar'),i=el('img','img');i.src=d.foto;i.alt=d.titulo;i.style.cssText='object-fit:contain;background:#fff';b.append(i,el('div',null,d.titulo));
+    b.onclick=()=>{const g=el('img');g.src=d.foto;g.alt=d.titulo;ventana(el('h2',null,d.titulo),g);lluvia()};return b}));
+  if($('#sin-dibujos'))$('#sin-dibujos').hidden=D.dibujos.length>0;
   $('#abre').replaceChildren(...lineas(D.abre).map(l=>{const [t,...m]=l.split('|');const b=el('button','carta');b.append(el('span',null,'💌'),t.trim());b.onclick=()=>{ventana(el('h2',null,t.trim()),el('p',null,m.join('|').trim()));lluvia()};return b}));
   $('#suyas').replaceChildren(...D.suyas.map((c,i)=>{const b=el('button','carta'),m=el('span','mini');b.style.animationDelay=i*.08+'s';
     if(c.foto){const f=el('img');f.src=c.foto;f.alt='';m.append(f)}
@@ -95,6 +97,16 @@ function editorCartas(){
     f.append(q);return f}));
 }
 
+/* Sus dibujos */
+$('#fotosDibujos').onchange=async e=>{let fallo=0;for(const f of e.target.files){try{D.dibujos.push({titulo:'Dibujo '+(D.dibujos.length+1),foto:await reducir(f,1600)})}catch(x){fallo++}}
+  e.target.value='';guardar();pintar();automatico();if(fallo)alert('No pude leer '+fallo+' imagen(es). Prueba con JPG o PNG.')};
+function editorDibujos(){
+  $('#edd').replaceChildren(...D.dibujos.map((d,i)=>{const f=el('fieldset'),m=el('img'),l=el('label',null,'Título'),x=el('input');m.src=d.foto;m.alt='';m.style.maxHeight='110px';
+    x.value=d.titulo;x.oninput=()=>{d.titulo=x.value;guardar()};l.append(x);
+    const q=el('button','btn suave','Quitar dibujo');q.type='button';q.onclick=()=>{if(confirm('¿Quitar este dibujo?')){D.dibujos.splice(i,1);guardar();editorDibujos()}};
+    f.append(m,l,q);return f}));
+}
+
 /* Secciones */
 function mostrar(id){
   document.querySelectorAll('.pagina').forEach(s=>s.hidden=s.id!==id);
@@ -124,10 +136,10 @@ function editores(){
     const q=el('button','btn suave','Quitar recuerdo');q.type='button';q.onclick=()=>{if(confirm('¿Quitar este recuerdo?')){D.recuerdos.splice(i,1);guardar();editores()}};
     f.append(l,q);return f}));
 }
-async function reducir(archivo,max=1100){const b=await createImageBitmap(archivo),k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78)}
+async function reducir(archivo,max=1100){const b=await createImageBitmap(archivo),k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78)}
 document.querySelectorAll('[data-k]').forEach(c=>c.oninput=()=>{D[c.dataset.k]=c.value;guardar()});
 const abrirEditor=()=>$('#editar').onclick();
-$('#editar').onclick=()=>{editorCartas();document.querySelectorAll('[data-k]').forEach(c=>c.value=D[c.dataset.k]);editores();$('#editor').showModal()};
+$('#editar').onclick=()=>{editorCartas();editorDibujos();document.querySelectorAll('[data-k]').forEach(c=>c.value=D[c.dataset.k]);editores();$('#editor').showModal()};
 $('#nuevo').onclick=()=>{D.recuerdos.push({titulo:'Nuevo recuerdo',fecha:'',texto:'',foto:''});guardar();editores()};
 $('#mp3').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>6e6)return alert('Elige un MP3 de menos de 6 MB');const r=new FileReader();r.onload=()=>{D.musica=r.result;guardar()};r.readAsDataURL(f)};
 $('#listo').onclick=()=>$('#editor').close();
@@ -136,7 +148,7 @@ $('#editor').addEventListener('close',()=>{pintar();contar();automatico()});
 $('#respaldo').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='respaldo-nuestro-rincon.json';document.body.append(a);a.click();a.remove()};
 $('#cargar').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{let t=await f.text();if(f.name.endsWith('.html'))t=new DOMParser().parseFromString(t,'text/html').querySelector('#datos').textContent;
-    const n=JSON.parse(t);if(!Array.isArray(n.recuerdos))throw 0;n.suyas=n.suyas||[];delete n.regalo;D=n;guardar();$('#editor').close();$('#editar').onclick();$('#estado').textContent='Respaldo cargado ✓'}
+    const n=JSON.parse(t);if(!Array.isArray(n.recuerdos))throw 0;n.suyas=n.suyas||[];n.dibujos=n.dibujos||[];delete n.regalo;D=n;guardar();$('#editor').close();$('#editar').onclick();$('#estado').textContent='Respaldo cargado ✓'}
   catch(x){$('#estado').textContent='Ese archivo no es un respaldo válido.'}};
 
 /* Publicar en GitHub: las fotos y la música se guardan como archivos en sus carpetas */
@@ -170,7 +182,7 @@ async function publicar(){
     const ultimo=(await api('/git/ref/heads/'+rama)).object.sha;
     const base=(await api('/git/commits/'+ultimo)).tree.sha;
     const copia=JSON.parse(JSON.stringify(D));copia.version=Date.now();
-    const lista=[...copia.recuerdos.map(r=>[r,'foto','fotos']),...copia.suyas.map(c=>[c,'foto','cartas']),[copia,'musica','musica']];
+    const lista=[...copia.recuerdos.map(r=>[r,'foto','fotos']),...copia.suyas.map(c=>[c,'foto','cartas']),...copia.dibujos.map(d=>[d,'foto','dibujos']),[copia,'musica','musica']];
     const arbol=[],hechos=new Set();
     for(const [obj,clave,carpeta] of lista){
       const a=await separar(obj[clave],carpeta);if(!a)continue;obj[clave]=a.ruta;
@@ -195,9 +207,9 @@ const puedeEditar=location.protocol==='file:'||new URLSearchParams(location.sear
 if(location.hostname.endsWith('.github.io')){$('#gh-usuario').value=location.hostname.split('.')[0];$('#gh-repo').value=location.pathname.split('/')[1]||location.hostname}
 
 (async()=>{
-  if(!puedeEditar){$('#editar').remove();$('#subir').remove()}
+  if(!puedeEditar){$('#editar').remove();$('#subir').remove();$('#subir-dibujos').remove()}
   else try{const b=await bd('readonly',s=>s.get('borrador'));if(b&&b.version>D.version)D=b}catch(e){}
   if(puedeEditar)try{const g=JSON.parse(localStorage.getItem('github-rincon'));if(g){$('#gh-usuario').value=g[0];$('#gh-repo').value=g[1];$('#gh-token').value=g[2];$('#gh-recordar').checked=true}}catch(e){}
-  D.suyas=D.suyas||[];
+  D.suyas=D.suyas||[];D.dibujos=D.dibujos||[];
   pintar();contar();
 })();
