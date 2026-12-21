@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797833306513,
+  "version": 1797833587565,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -146,6 +146,18 @@ window.DATOS = {
       "fecha": "",
       "texto": "un recuerdo que me quede de tus equipos 100% meta real no fake KSKDSJDJA\n\nteamo mucho mi lokita",
       "foto": "fotos/7d1edf9a0d98e59c.jpg"
+    },
+    {
+      "titulo": "los ojitos del amor de mi vida",
+      "fecha": "",
+      "texto": "esos ojitos hermosos que no puedo olvidar...",
+      "foto": "fotos/936c2be8b25e636c.jpg"
+    },
+    {
+      "titulo": "wawa peliona",
+      "fecha": "",
+      "texto": "KAJSJAJS mira que no recordaba esto, como le vas a decir eso nonono\n\ntu querias matal a reiner, pelo me amai mucho y me defendite, teamo",
+      "foto": "fotos/a21df60f3bdebce1.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
