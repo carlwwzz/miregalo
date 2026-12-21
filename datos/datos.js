@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797835479533,
+  "version": 1797836003470,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -277,8 +277,8 @@ window.DATOS = {
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
   "razones": "Tu risa\nComo me miras\nLo bien que me haces sentir\nQue contigo hasta lo aburrido es divertido\nTu forma de cuidar a los demás",
   "cupones": "Vale por un abrazo eterno\nVale por una cena preparada por mí\nVale por una tarde de películas que tú eliges\nVale por un masaje\nVale por ganar una discusión\nVale por un helado sorpresa",
-  "suenos": "Ver un amanecer juntos\nViajar a un lugar nuevo\nCocinar una receta difícil\nTomarnos una foto cada aniversario",
-  "canciones": "Nuestra canción |\nLa que me recuerda a ti |",
+  "suenos": "Ver un amanecer juntos\nHacer un viaje a la playa\nConocer un país nuevo de la mano\nAcampar y mirar las estrellas\nCocinar una receta difícil, aunque salga mal\nBailar bajo la lluvia\nPintar un cuadro entre los dos\nIr a un concierto \nEscribirnos cartas para abrir en un año\nAdoptar una mascota juntos\nTener nuestro propio hogar\nHacer un pícnic al atardecer\nVer una maratón de películas en pijama\nSembrar una planta y cuidarla entre los dos\nConocer un pueblo cercano sin planear nada\nAprender algo nuevo juntos\nArmar un álbum con nuestras fotos impresas\nCelebrar un aniversario en un lugar especial\nEnvejecer juntos y seguir riéndonos de lo mismo",
+  "canciones": "Nuestra  canción|https://open.spotify.com/intl-es/track/5XeFesFbtLpXzIVDNQP22n?si=34a24773891840a5\nLa que me recuerda a ti |",
   "dibujos": [
     {
       "titulo": "Dibujo 1",
