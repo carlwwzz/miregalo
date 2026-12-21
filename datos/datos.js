@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797836897126,
+  "version": 1797836902707,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -335,5 +335,10 @@ window.DATOS = {
       ]
     }
   ],
-  "pistas": []
+  "pistas": [
+    {
+      "titulo": "I Wanna Be Yours - Arctic Monkeys",
+      "audio": "musica/2e675a445568dd18.mp3"
+    }
+  ]
 };
