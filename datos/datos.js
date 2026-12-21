@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797833185836,
+  "version": 1797833306513,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -140,6 +140,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "muchoz pollitos me has mostrado a lo largo de nuestra vida juntos mol, espero lo sigas haciendo o bueno mientras puedas JAJSHAS",
       "foto": "fotos/2c553fc5df3f13a6.jpg"
+    },
+    {
+      "titulo": "Equipos full wawa",
+      "fecha": "",
+      "texto": "un recuerdo que me quede de tus equipos 100% meta real no fake KSKDSJDJA\n\nteamo mucho mi lokita",
+      "foto": "fotos/7d1edf9a0d98e59c.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
