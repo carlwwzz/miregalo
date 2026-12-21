@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797832511934,
+  "version": 1797832528921,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -151,7 +151,7 @@ window.DATOS = {
   ],
   "albumes": [
     {
-      "titulo": "Carpeta 1",
+      "titulo": "Nuestro rito de la linterna",
       "fotos": [
         {
           "foto": "fotos/1b5db305da6d3948.jpg"
