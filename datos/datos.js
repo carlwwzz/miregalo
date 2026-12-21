@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797832617612,
+  "version": 1797832678966,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -176,6 +176,23 @@ window.DATOS = {
         },
         {
           "foto": "fotos/819c14d4bcb306b1.jpg"
+        }
+      ]
+    },
+    {
+      "titulo": "Carpeta 2",
+      "fotos": [
+        {
+          "foto": "fotos/819c14d4bcb306b1.jpg"
+        },
+        {
+          "foto": "fotos/2cf99b921a4abd01.jpg"
+        },
+        {
+          "foto": "fotos/afdbd422c31b4218.jpg"
+        },
+        {
+          "foto": "fotos/4374f07fdde35f64.jpg"
         }
       ]
     }
