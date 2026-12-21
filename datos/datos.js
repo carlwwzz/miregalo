@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797833047687,
+  "version": 1797833185836,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -134,6 +134,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "AUUUUUUUUUUUUUU\n",
       "foto": "fotos/ff9d7b11a90d87c9.jpg"
+    },
+    {
+      "titulo": "pio pio",
+      "fecha": "",
+      "texto": "muchoz pollitos me has mostrado a lo largo de nuestra vida juntos mol, espero lo sigas haciendo o bueno mientras puedas JAJSHAS",
+      "foto": "fotos/2c553fc5df3f13a6.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
