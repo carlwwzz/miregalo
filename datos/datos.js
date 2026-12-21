@@ -1,5 +1,6 @@
 window.DATOS = {
-  "version": 1,
+  "version": 1797820072090,
+  "regalo": false,
   "de": "Tu nombre",
   "para": "Mi amor",
   "fecha": "2025-01-01",
@@ -10,13 +11,19 @@ window.DATOS = {
       "titulo": "Carta 1",
       "fecha": "",
       "texto": "",
-      "foto": "cartas/0f8e1fae9c8a40559ab505fb77ea6e89.webp"
+      "foto": "cartas/264a6d0db39f5625.jpg"
     },
     {
       "titulo": "Carta 2",
       "fecha": "",
       "texto": "",
-      "foto": "cartas/9ca52fb4ddf44abf81f03de7445a9f7e.webp"
+      "foto": "cartas/8301401b9fc75f72.jpg"
+    },
+    {
+      "titulo": "Carta 3",
+      "fecha": "",
+      "texto": "",
+      "foto": "cartas/93dfd02cfeac8bf4.jpg"
     }
   ],
   "recuerdos": [
