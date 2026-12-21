@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797837174397,
+  "version": 1797837951915,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -339,6 +339,18 @@ window.DATOS = {
     {
       "titulo": "I Wanna Be Yours - Arctic Monkeys",
       "audio": "musica/2e675a445568dd18.mp3"
+    },
+    {
+      "titulo": "Mon Laferte - Química Mayor",
+      "audio": "musica/daf9cab2b4d280c7.mp3"
+    },
+    {
+      "titulo": "Jósean Log - Doma",
+      "audio": "musica/92bf8f2b54214af6.mp3"
+    },
+    {
+      "titulo": "MILO J - DESEO PERDER [INTERLUDIO]",
+      "audio": "musica/5cf1bb06a9416a91.mp3"
     }
   ]
 };
