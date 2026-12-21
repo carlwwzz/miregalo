@@ -9,34 +9,40 @@ function ventana(...nodos){$('#vcont').replaceChildren(...nodos);$('#ventana').s
 /* Libro */
 let pag=0,hojas=[];
 function armarLibro(){
-  const doble=innerWidth>=780;$('#escena').classList.toggle('ancho2',doble);
+  $('#escena').classList.add('ancho2');
   const tapa=el('div','cara tapa-libro');tapa.append(el('div',null,'♥'),el('div','script','Nuestra historia'),el('p',null,D.de+' & '+D.para));
   const carta=el('div','cara');carta.append(el('h2',null,'Para '+D.para),el('div','texto',D.carta),el('p','script','Con amor, '+D.de));
   const paginas=[tapa,carta];
   D.recuerdos.forEach(r=>{const p=el('div','cara'),f=el('div','polar');f.append(imagen(r));p.append(f,el('h3','script',r.titulo),el('small',null,fechaBonita(r.fecha)),el('div','texto',r.texto));paginas.push(p)});
   const fin=el('div','cara tapa-libro');fin.append(el('div','script','Y lo que falta…'),el('p',null,'💞'));paginas.push(fin);
-  const paso=doble?2:1;hojas=[];
-  for(let i=0;i<paginas.length;i+=paso){
-    const h=el('div','hoja'),atras=doble&&paginas[i+1]||el('div','cara');atras.classList.add('atras');h.append(paginas[i],atras);
+  hojas=[];
+  for(let i=0;i<paginas.length;i+=2){
+    const h=el('div','hoja'),atras=paginas[i+1]||el('div','cara');atras.classList.add('atras');h.append(paginas[i],atras);
     const n=hojas.length;h.onclick=()=>ir(pag>n?n:n+1);hojas.push(h);
   }
-  $('#libro').replaceChildren(...hojas);pag=Math.min(pag,hojas.length);ir(pag);
+  $('#libro').replaceChildren(...hojas);pag=Math.min(pag,hojas.length);ir(pag,true);
 }
-function ir(n){
-  const doble=$('#escena').classList.contains('ancho2'),max=doble?hojas.length:hojas.length-1;
-  pag=Math.max(0,Math.min(max,n));
-  hojas.forEach((h,i)=>{const v=i<pag;h.style.transform=v?'rotateY(-180deg)':'';h.style.zIndex=v?i+1:hojas.length-i;
-    h.style.opacity=!doble&&v?0:1;h.style.pointerEvents=!doble&&v?'none':''});
-  $('#libro').style.transform=doble&&pag===0?'translateX(-25%)':doble&&pag===hojas.length?'translateX(25%)':'';
-  $('#num').textContent=(pag+1)+' / '+(max+1);
+function ir(n,deGolpe){
+  const antes=pag,total=hojas.length;pag=Math.max(0,Math.min(total,n));
+  hojas.forEach((h,i)=>{
+    const vuelta=i<pag,gira=!deGolpe&&vuelta!==(i<antes),[frente,dorso]=h.children;
+    const reposo=()=>{h.style.zIndex=vuelta?i+1:total-i;frente.style.visibility=vuelta?'hidden':'';dorso.style.visibility=vuelta?'':'hidden'};
+    clearTimeout(h.reloj);h.style.transition=deGolpe?'none':'';
+    if(gira){frente.style.visibility=dorso.style.visibility='';h.style.zIndex=total*2+(vuelta?i:total-i);h.reloj=setTimeout(reposo,900)}else reposo();
+    h.style.transform=vuelta?'rotateY(-180deg)':'rotateY(0deg)';
+  });
+  $('#libro').style.transform=pag===0?'translateX(-25%)':pag===total?'translateX(25%)':'';
+  $('#num').textContent=(pag+1)+' / '+(total+1);
+  $('#leer').hidden=!visibles().length;
 }
+/* Las páginas que se están viendo, para leerlas en grande */
+function visibles(){return [hojas[pag-1]&&hojas[pag-1].children[1],hojas[pag]&&hojas[pag].children[0]].filter(c=>c&&c.children.length&&!c.classList.contains('tapa-libro'))}
+$('#leer').onclick=()=>ventana(...visibles().flatMap(c=>[...c.children].map(x=>x.cloneNode(true))));
 $('#ant').onclick=()=>ir(pag-1);$('#sig').onclick=()=>ir(pag+1);
 let x0=null,deslizo=false;
 $('#escena').addEventListener('pointerdown',e=>{x0=e.clientX;deslizo=false});
 $('#escena').addEventListener('pointerup',e=>{const d=e.clientX-x0;if(Math.abs(d)>45){deslizo=true;ir(pag+(d<0?1:-1))}});
 $('#escena').addEventListener('click',e=>{if(deslizo)e.stopPropagation()},true);
-let anchoAntes=innerWidth>=780;
-addEventListener('resize',()=>{const a=innerWidth>=780;if(a!==anchoAntes){anchoAntes=a;pag=0;armarLibro()}});
 
 /* Resto de secciones */
 function pintar(){
@@ -171,8 +177,8 @@ function disco(c){
 }
 const leerAudio=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(/\.mp3$/i.test(f.name)?r.result.replace(/^data:[^;,]*/,'data:audio/mpeg'):r.result);r.onerror=no;r.readAsDataURL(f)});
 $('#mp3Pistas').onchange=async e=>{const archivos=[...e.target.files];e.target.value='';const grandes=[];let nuevas=0;
-  for(const f of archivos){if(f.size>10e6){grandes.push(f.name);continue}D.pistas.push({titulo:f.name.replace(/\.[^.]+$/,''),audio:await leerAudio(f)});nuevas++}
-  if(nuevas)cambioAlbum();if(grandes.length)alert('Pesan más de 10 MB y no se subieron: '+grandes.join(', '))};
+  for(const f of archivos){if(f.size>25e6){grandes.push(f.name);continue}D.pistas.push({titulo:f.name.replace(/\.[^.]+$/,''),audio:await leerAudio(f)});nuevas++}
+  if(nuevas)cambioAlbum();if(grandes.length)alert('Pesan más de 25 MB y no se subieron: '+grandes.join(', '))};
 
 /* Secciones */
 function mostrar(id){
@@ -251,9 +257,10 @@ async function publicar(){
     const copia=JSON.parse(JSON.stringify(D));copia.version=Date.now();
     const lista=[...copia.recuerdos.map(r=>[r,'foto','fotos']),...copia.suyas.map(c=>[c,'foto','cartas']),...copia.dibujos.map(d=>[d,'foto','dibujos']),...copia.albumes.flatMap(a=>a.fotos.map(x=>[x,'foto','fotos'])),...copia.pistas.map(c=>[c,'audio','musica']),[copia,'musica','musica']];
     const arbol=[],hechos=new Set();
+    const subidos=new Set(((await api('/git/trees/'+base+'?recursive=1')).tree||[]).map(x=>x.path));
     for(const [obj,clave,carpeta] of lista){
       const a=await separar(obj[clave],carpeta);if(!a)continue;obj[clave]=a.ruta;
-      if(hechos.has(a.ruta))continue;hechos.add(a.ruta);
+      if(hechos.has(a.ruta)||subidos.has(a.ruta))continue;hechos.add(a.ruta);
       estado('Subiendo archivo '+hechos.size+'…');
       const blob=await api('/git/blobs',{content:a.base64,encoding:'base64'});
       arbol.push({path:a.ruta,mode:'100644',type:'blob',sha:blob.sha});
