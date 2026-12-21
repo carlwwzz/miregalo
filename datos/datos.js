@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797832699416,
+  "version": 1797832818671,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -124,10 +124,10 @@ window.DATOS = {
       "foto": "fotos/47f724eca03f996a.jpg"
     },
     {
-      "titulo": "fotito ",
+      "titulo": "la aguilar de la wawita",
       "fecha": "",
-      "texto": "",
-      "foto": "fotos/819c14d4bcb306b1.jpg"
+      "texto": "un regalito de muchos que tengo preaparados para ti <3\n\naunque en este tu hiciste todo el trabajo mol",
+      "foto": "fotos/9dbb7bf5c60d9912.jpg"
     },
     {
       "titulo": "Nuevo recuerdo",
