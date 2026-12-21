@@ -47,6 +47,7 @@
 
 <button class="btn flotante" id="musica" hidden>🎵 Música</button>
 <button class="btn flotante" id="editar">✏️ Personalizar</button>
+<div id="aviso" role="status" hidden style="position:fixed;left:50%;translate:-50%;bottom:80px;z-index:50;background:#fff;padding:12px 20px;border-radius:30px;box-shadow:0 10px 30px -10px #7a3550;font-weight:700;font-size:14px;width:max-content;max-width:90vw;text-align:center"></div>
 <audio id="audio" loop></audio>
 
 <dialog id="ventana"><div id="vcont"></div><button class="btn" onclick="this.closest('dialog').close()">Cerrar</button></dialog>
@@ -69,7 +70,8 @@
   <fieldset><legend><b>Guardar en GitHub</b></legend>
     <label>Tu usuario de GitHub<input id="gh-usuario" autocomplete="off"></label>
     <label>Nombre del repositorio<input id="gh-repo" autocomplete="off"></label>
-    <label>Token de acceso (no se guarda)<input type="password" id="gh-token" autocomplete="off"></label>
+    <label>Token de acceso<input type="password" id="gh-token" autocomplete="off"></label>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="gh-recordar" style="width:auto"> Recordar en este dispositivo y publicar automáticamente</label>
   </fieldset>
   <p id="estado" role="status" style="font-size:13px;font-weight:700"></p>
   <div class="acciones">
@@ -81,6 +83,6 @@
 </dialog>
 
 <script src="datos/datos.js"></script>
-<script src="js/app.js"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>
