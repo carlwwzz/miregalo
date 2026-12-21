@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797834502188,
+  "version": 1797834577983,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -224,6 +224,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "ira tu leyendo en el juego y en la vida real, ikualitas las dos",
       "foto": "fotos/dbf8f6f21373fa57.jpg"
+    },
+    {
+      "titulo": "wawa sky",
+      "fecha": "",
+      "texto": "no se quien era es perro pulgoso pero weno, lo importante eke tai ahi en el iris\n",
+      "foto": "fotos/ffb9910fcc06f4d2.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
