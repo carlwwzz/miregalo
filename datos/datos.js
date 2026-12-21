@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797834577983,
+  "version": 1797834604608,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -230,6 +230,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "no se quien era es perro pulgoso pero weno, lo importante eke tai ahi en el iris\n",
       "foto": "fotos/ffb9910fcc06f4d2.jpg"
+    },
+    {
+      "titulo": "Nuevo recuerdo",
+      "fecha": "",
+      "texto": "",
+      "foto": "fotos/35d0fab06b36f447.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
