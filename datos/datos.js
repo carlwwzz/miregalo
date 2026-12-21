@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797834339198,
+  "version": 1797834502188,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -212,6 +212,18 @@ window.DATOS = {
       "fecha": "",
       "texto": "miren esa belleza, como es posible ke se mi novia dio mio....\n\nere todo para mi koyazon",
       "foto": "fotos/edd23dfff212da4c.jpg"
+    },
+    {
+      "titulo": " fotito de los enamorados",
+      "fecha": "",
+      "texto": "ira esos peligrosos bien enamorados",
+      "foto": "fotos/a1c18482a1965c86.jpg"
+    },
+    {
+      "titulo": "la wawita leyendo",
+      "fecha": "",
+      "texto": "ira tu leyendo en el juego y en la vida real, ikualitas las dos",
+      "foto": "fotos/dbf8f6f21373fa57.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
