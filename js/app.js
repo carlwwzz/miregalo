@@ -58,6 +58,7 @@ function pintar(){
   $('#suenos').replaceChildren(...lineas(D.suenos).map(t=>{const l=el('label'),c=el('input');c.type='checkbox';try{c.checked=!!localStorage.getItem('sueno:'+t)}catch(e){}
     c.onchange=()=>{try{c.checked?localStorage.setItem('sueno:'+t,1):localStorage.removeItem('sueno:'+t)}catch(e){}if(c.checked)lluvia()};l.append(c,el('span',null,t));return l}));
   $('#canciones').replaceChildren(...lineas(D.canciones).map(l=>{const [n,u='']=l.split('|').map(x=>x.trim());const a=el(u.startsWith('http')?'a':'div','cancion',n);if(u.startsWith('http')){a.href=u;a.target='_blank';a.rel='noopener'}return a}));
+  $('#canciones').prepend(...D.pistas.map(disco));marcar();
   $('#musica').hidden=!D.musica;if(D.musica&&$('#audio').getAttribute('src')!==D.musica)$('#audio').src=D.musica;
 }
 let ultima=-1;
@@ -142,6 +143,37 @@ $('#fotosAlbum').onchange=async e=>{const fotos=await leerFotos(e.target.files);
   const a={titulo:'Carpeta '+(D.albumes.length+1),fotos};D.albumes.push(a);cambioAlbum();abrirAlbum(a)};
 $('#ventana').addEventListener('close',()=>{if($('#editar')){pintar();automatico()}});
 
+/* Reproductor */
+let actual=null;
+const P2=$('#pista');
+function marcar(){document.querySelectorAll('#canciones button.cancion').forEach((b,i)=>b.classList.toggle('sonando',D.pistas[i]===actual&&!P2.paused))}
+function tocar(c){
+  if(actual===c){P2.paused?P2.play().catch(noSuena):P2.pause();return}
+  actual=c;P2.src=c.audio;$('#barra').hidden=false;$('#sonando-titulo').textContent=c.titulo;$('#avance').value=0;$('#tiempo').textContent='';
+  P2.play().catch(noSuena);
+}
+function noSuena(e){if(e.name!=='AbortError')alert('No se pudo reproducir. Si acabas de publicar, espera un par de minutos; si no, prueba con otro MP3.')}
+P2.onplay=()=>{$('#audio').pause();marcar()};P2.onpause=marcar;
+P2.onended=()=>{const i=D.pistas.indexOf(actual);if(D.pistas.length>1&&i>=0)tocar(D.pistas[(i+1)%D.pistas.length]);else marcar()};
+const min=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+P2.ontimeupdate=()=>{if(!P2.duration)return;$('#avance').value=P2.currentTime/P2.duration*100;$('#tiempo').textContent=min(P2.currentTime)+' / '+min(P2.duration)};
+$('#avance').oninput=e=>{if(P2.duration)P2.currentTime=e.target.value/100*P2.duration};
+$('#audio').addEventListener('play',()=>P2.pause());
+function disco(c){
+  const d=el('div','disco'),b=el('button','cancion',c.titulo);b.onclick=()=>tocar(c);d.append(b);
+  if($('#editar')){
+    const fila=el('div'),boton=(t,n,fn)=>{const x=el('button','btn suave',t);x.setAttribute('aria-label',n);x.style.cssText='padding:6px 12px;margin:0 3px';x.onclick=fn;fila.append(x)};
+    boton('✏️','Cambiar nombre',()=>{const t=prompt('Nombre de la canción',c.titulo);if(t&&t.trim()){c.titulo=t.trim();cambioAlbum()}});
+    boton('🗑️','Quitar canción',()=>{if(!confirm('¿Quitar esta canción?'))return;D.pistas.splice(D.pistas.indexOf(c),1);if(actual===c){P2.pause();actual=null;$('#barra').hidden=true}cambioAlbum()});
+    d.append(fila);
+  }
+  return d;
+}
+const leerAudio=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(/\.mp3$/i.test(f.name)?r.result.replace(/^data:[^;,]*/,'data:audio/mpeg'):r.result);r.onerror=no;r.readAsDataURL(f)});
+$('#mp3Pistas').onchange=async e=>{const archivos=[...e.target.files];e.target.value='';const grandes=[];let nuevas=0;
+  for(const f of archivos){if(f.size>10e6){grandes.push(f.name);continue}D.pistas.push({titulo:f.name.replace(/\.[^.]+$/,''),audio:await leerAudio(f)});nuevas++}
+  if(nuevas)cambioAlbum();if(grandes.length)alert('Pesan más de 10 MB y no se subieron: '+grandes.join(', '))};
+
 /* Secciones */
 function mostrar(id){
   document.querySelectorAll('.pagina').forEach(s=>s.hidden=s.id!==id);
@@ -183,7 +215,7 @@ $('#editor').addEventListener('close',()=>{pintar();contar();automatico()});
 $('#respaldo').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='respaldo-nuestro-rincon.json';document.body.append(a);a.click();a.remove()};
 $('#cargar').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   try{let t=await f.text();if(f.name.endsWith('.html'))t=new DOMParser().parseFromString(t,'text/html').querySelector('#datos').textContent;
-    const n=JSON.parse(t);if(!Array.isArray(n.recuerdos))throw 0;n.suyas=n.suyas||[];n.dibujos=n.dibujos||[];n.albumes=n.albumes||[];delete n.regalo;D=n;guardar();$('#editor').close();$('#editar').onclick();$('#estado').textContent='Respaldo cargado ✓'}
+    const n=JSON.parse(t);if(!Array.isArray(n.recuerdos))throw 0;n.suyas=n.suyas||[];n.dibujos=n.dibujos||[];n.albumes=n.albumes||[];n.pistas=n.pistas||[];delete n.regalo;D=n;guardar();$('#editor').close();$('#editar').onclick();$('#estado').textContent='Respaldo cargado ✓'}
   catch(x){$('#estado').textContent='Ese archivo no es un respaldo válido.'}};
 
 /* Publicar en GitHub: las fotos y la música se guardan como archivos en sus carpetas */
@@ -217,7 +249,7 @@ async function publicar(){
     const ultimo=(await api('/git/ref/heads/'+rama)).object.sha;
     const base=(await api('/git/commits/'+ultimo)).tree.sha;
     const copia=JSON.parse(JSON.stringify(D));copia.version=Date.now();
-    const lista=[...copia.recuerdos.map(r=>[r,'foto','fotos']),...copia.suyas.map(c=>[c,'foto','cartas']),...copia.dibujos.map(d=>[d,'foto','dibujos']),...copia.albumes.flatMap(a=>a.fotos.map(x=>[x,'foto','fotos'])),[copia,'musica','musica']];
+    const lista=[...copia.recuerdos.map(r=>[r,'foto','fotos']),...copia.suyas.map(c=>[c,'foto','cartas']),...copia.dibujos.map(d=>[d,'foto','dibujos']),...copia.albumes.flatMap(a=>a.fotos.map(x=>[x,'foto','fotos'])),...copia.pistas.map(c=>[c,'audio','musica']),[copia,'musica','musica']];
     const arbol=[],hechos=new Set();
     for(const [obj,clave,carpeta] of lista){
       const a=await separar(obj[clave],carpeta);if(!a)continue;obj[clave]=a.ruta;
@@ -242,9 +274,9 @@ const puedeEditar=location.protocol==='file:'||new URLSearchParams(location.sear
 if(location.hostname.endsWith('.github.io')){$('#gh-usuario').value=location.hostname.split('.')[0];$('#gh-repo').value=location.pathname.split('/')[1]||location.hostname}
 
 (async()=>{
-  if(!puedeEditar){$('#editar').remove();$('#subir').remove();$('#subir-dibujos').remove();$('#subir-album').remove()}
+  if(!puedeEditar){$('#editar').remove();$('#subir').remove();$('#subir-dibujos').remove();$('#subir-album').remove();$('#subir-pistas').remove()}
   else try{const b=await bd('readonly',s=>s.get('borrador'));if(b&&b.version>D.version)D=b}catch(e){}
   if(puedeEditar)try{const g=JSON.parse(localStorage.getItem('github-rincon'));if(g){$('#gh-usuario').value=g[0];$('#gh-repo').value=g[1];$('#gh-token').value=g[2];$('#gh-recordar').checked=true}}catch(e){}
-  D.suyas=D.suyas||[];D.dibujos=D.dibujos||[];D.albumes=D.albumes||[];
+  D.suyas=D.suyas||[];D.dibujos=D.dibujos||[];D.albumes=D.albumes||[];D.pistas=D.pistas||[];
   pintar();contar();
 })();
