@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797833587565,
+  "version": 1797833673153,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -158,6 +158,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "KAJSJAJS mira que no recordaba esto, como le vas a decir eso nonono\n\ntu querias matal a reiner, pelo me amai mucho y me defendite, teamo",
       "foto": "fotos/a21df60f3bdebce1.jpg"
+    },
+    {
+      "titulo": "soy invisible :0",
+      "fecha": "",
+      "texto": "no mol me desapareci ayiuda ",
+      "foto": "fotos/f447843e8752a9d6.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
