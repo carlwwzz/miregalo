@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797828614950,
+  "version": 1797828702096,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -97,6 +97,12 @@ window.DATOS = {
       "titulo": "Mi momento favorito",
       "fecha": "2025-08-20",
       "texto": "Ese instante que repetirías mil veces.",
+      "foto": ""
+    },
+    {
+      "titulo": "Nuevo recuerdo",
+      "fecha": "",
+      "texto": "",
       "foto": ""
     }
   ],
