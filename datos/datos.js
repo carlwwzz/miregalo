@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797834604608,
+  "version": 1797835088768,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -232,10 +232,46 @@ window.DATOS = {
       "foto": "fotos/ffb9910fcc06f4d2.jpg"
     },
     {
-      "titulo": "Nuevo recuerdo",
+      "titulo": "me enamore, cuantas veces",
       "fecha": "",
-      "texto": "",
+      "texto": "una de las miles de veces que me enamorado de tu carismas y personalidad tan hermosa",
       "foto": "fotos/35d0fab06b36f447.jpg"
+    },
+    {
+      "titulo": "el ceci que tanto quieles",
+      "fecha": "",
+      "texto": "ella jula que no le gusta los cecis.\n\nmerecido el focus que les hacen y hago a esos pulgosos\n\npa eso me tienes a mi <3",
+      "foto": "fotos/1f7ebeffb794cfbf.jpg"
+    },
+    {
+      "titulo": "flan pollito wawa",
+      "fecha": "",
+      "texto": "me alegro mucho de que tu y flan sean wenos amigos y mis amigos, los amo <3",
+      "foto": "fotos/ab48aae7b17938c5.jpg"
+    },
+    {
+      "titulo": "esasa palabras ",
+      "fecha": "",
+      "texto": "la wawa cuando no la ven y sus palbritas",
+      "foto": "fotos/f51c9cf22f10853f.jpg"
+    },
+    {
+      "titulo": "nuestos fatuis",
+      "fecha": "",
+      "texto": "aprecio mucho esta fotito de nosotros",
+      "foto": "fotos/cf6bc5ceada1b21a.jpg"
+    },
+    {
+      "titulo": "mod de mine",
+      "fecha": "",
+      "texto": "cuando descragamos un mod con muchas cosas pa luego abandonarlo en menos de una hora KSJAKSAK",
+      "foto": "fotos/e996e7f1f2d6fc9c.jpg"
+    },
+    {
+      "titulo": "tus ojitos hermosos x2",
+      "fecha": "",
+      "texto": "uno de mis fondos de pantalla mas hermosos que he tenido,  y porsupuesto se trata de mi mujel ",
+      "foto": "fotos/e7bb51c751ebc419.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
