@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797820072090,
+  "version": 1797820282964,
   "regalo": false,
   "de": "Tu nombre",
   "para": "Mi amor",
@@ -15,12 +15,6 @@ window.DATOS = {
     },
     {
       "titulo": "Carta 2",
-      "fecha": "",
-      "texto": "",
-      "foto": "cartas/8301401b9fc75f72.jpg"
-    },
-    {
-      "titulo": "Carta 3",
       "fecha": "",
       "texto": "",
       "foto": "cartas/93dfd02cfeac8bf4.jpg"
