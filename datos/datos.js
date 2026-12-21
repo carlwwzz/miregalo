@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797838349721,
+  "version": 1797877863649,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -359,6 +359,29 @@ window.DATOS = {
     {
       "titulo": "Francés Limón",
       "audio": "musica/664377d11605032a.mp3"
+    }
+  ],
+  "mangas": [
+    {
+      "titulo": "MY DRESS UP DARLING",
+      "autor": "",
+      "genero": "",
+      "sinopsis": "",
+      "total": "",
+      "estado": "Pendiente",
+      "fav": false,
+      "enlace": "",
+      "nota1": "",
+      "nota2": "",
+      "comentario1": "",
+      "comentario2": "",
+      "agregado": 1797877794157,
+      "tomos": {
+        "1": {
+          "estado": "Lo tenemos",
+          "foto": "mangas/e45928b9c175540d.jpg"
+        }
+      }
     }
   ]
 };
