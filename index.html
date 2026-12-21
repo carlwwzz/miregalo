@@ -79,6 +79,31 @@ button.cancion.sonando::before{content:'❚❚'}
 #chat-grabando{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#ffffffc7}
 #chat-grabando .btn{padding:11px 16px}
 </style>
+<style>
+@media (min-width:901px){nav{max-width:1220px}.enlaces button{padding:10px 8px;font-size:14px}}
+#sec-mangas{max-width:1200px}
+.manga-fila{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.manga-fila .btn{padding:10px 18px}
+#manga-buscar,#manga-orden,.manga-ficha input,.manga-ficha textarea,.manga-ficha select{font:inherit;font-size:16px;padding:11px 16px;border-radius:24px;border:2px solid var(--rosa1);background:#fff;color:var(--vino)}
+#manga-buscar{flex:1;min-width:0;max-width:420px}
+.manga-estante{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:30px 22px;margin-top:28px;padding:0 6px}
+.manga-estante>p{grid-column:1/-1}
+.obra{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.obra b{margin-top:10px;line-height:1.25}.obra small{opacity:.75}
+.tomo-tapa{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2/3;border-radius:4px 12px 12px 4px;overflow:hidden;background:linear-gradient(135deg,#ffdbe6,#eadcff);font:700 26px 'Dancing Script';box-shadow:-5px 0 0 #fff,-7px 1px 0 var(--rosa2),0 20px 30px -14px #7a3550b0;transition:transform .35s,box-shadow .35s}
+.tomo-tapa img{width:100%;height:100%;object-fit:cover}
+.tomo-tapa::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0003,#fff6 5%,transparent 12%),linear-gradient(115deg,transparent 40%,#fff7 50%,transparent 60%) 200% 0/250% 100% no-repeat;transition:background-position .7s;pointer-events:none}
+.obra:hover .tomo-tapa,.obra:focus-visible .tomo-tapa{transform:perspective(700px) rotateY(-12deg) translateY(-10px) scale(1.04);box-shadow:-6px 2px 0 #fff,-9px 3px 0 var(--rosa2),0 30px 36px -16px #7a3550c0}
+.obra:hover .tomo-tapa::after{background-position:0 0,-60% 0}
+.falta .tomo-tapa{opacity:.55;border:2px dashed var(--rosa3);box-shadow:none}
+.tomo-tapa.grande{width:min(100%,300px);margin:0 auto}
+.manga-cab{display:flex;flex-wrap:wrap;justify-content:center;gap:34px;margin:28px 0;text-align:left}
+.manga-cab>.tomo-tapa{width:min(70vw,250px);align-self:flex-start}.manga-cab>div{flex:1;min-width:240px;max-width:520px}.manga-cab h2{text-align:left}.manga-cab p{margin-bottom:8px}
+.manga-nota{font-style:italic;background:#ffffffb0;border-radius:16px;padding:10px 14px}
+.manga-ficha{max-width:520px;margin:36px auto 0;text-align:left}.manga-ficha summary{cursor:pointer;font-weight:700;margin-bottom:12px}
+.manga-ficha label{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;font-weight:700;font-size:13px}
+@media (max-width:600px){.manga-estante{grid-template-columns:repeat(2,minmax(0,1fr))}#sec-mangas{padding-left:14px;padding-right:14px}}
+</style>
 </head>
 <body class="cerrado">
 <canvas id="fx"></canvas>
@@ -89,7 +114,7 @@ button.cancion.sonando::before{content:'❚❚'}
   <p>Toca el sobre para abrirlo</p>
 </div>
 
-<nav aria-label="Secciones"><button type="button" class="marca" data-ir="sec-inicio">💗 nuestro<em>rincón</em></button><div class="enlaces"><span id="burbuja"></span><button type="button" data-ir="sec-chat">Chat 💬</button><button type="button" data-ir="sec-fotos">Fotos</button><button type="button" data-ir="sec-dibujos">Dibujos</button><button type="button" data-ir="sec-cartas">Cartas</button><button type="button" data-ir="sec-suyas">Tus cartas</button><button type="button" data-ir="sec-razones">Razones</button><button type="button" data-ir="sec-cupones">Cupones</button><button type="button" data-ir="sec-suenos">Sueños</button><button type="button" data-ir="sec-canciones">Canciones</button></div><button type="button" class="cta" data-ir="sec-libro">Nuestro libro</button></nav>
+<nav aria-label="Secciones"><button type="button" class="marca" data-ir="sec-inicio">💗 nuestro<em>rincón</em></button><div class="enlaces"><span id="burbuja"></span><button type="button" data-ir="sec-chat">Chat 💬</button><button type="button" data-ir="sec-fotos">Fotos</button><button type="button" data-ir="sec-dibujos">Dibujos</button><button type="button" data-ir="sec-mangas">Mangas</button><button type="button" data-ir="sec-cartas">Cartas</button><button type="button" data-ir="sec-suyas">Tus cartas</button><button type="button" data-ir="sec-razones">Razones</button><button type="button" data-ir="sec-cupones">Cupones</button><button type="button" data-ir="sec-suenos">Sueños</button><button type="button" data-ir="sec-canciones">Canciones</button></div><button type="button" class="cta" data-ir="sec-libro">Nuestro libro</button></nav>
 
 <header class="pagina" id="sec-inicio">
   <p>Nuestro rincón</p>
@@ -135,6 +160,14 @@ button.cancion.sonando::before{content:'❚❚'}
 <section id="sec-dibujos" class="pagina centro" hidden><h2>Tus dibujos</h2><p class="sub">Mi galería favorita. Toca uno para verlo grande</p>
   <div class="muro" id="dibujos"></div>
   <div id="subir-dibujos" style="margin-top:28px"><p id="sin-dibujos" class="sub">Aún no hay dibujos en la galería 🎨</p><label class="btn" style="display:inline-block">＋ Subir dibujos<input type="file" id="fotosDibujos" accept="image/*" multiple hidden></label></div></section>
+<section id="sec-mangas" class="pagina centro" hidden>
+  <div id="manga-inicio"><h2>Nuestra mangateca</h2><p class="sub" id="manga-cuenta"></p>
+    <div class="manga-fila"><input id="manga-buscar" type="search" placeholder="🔎 Buscar obra, autor o género" aria-label="Buscar"><select id="manga-orden" aria-label="Ordenar"><option value="nombre">A – Z</option><option value="reciente">Recientes</option><option value="nota">Mejor calificadas</option></select></div>
+    <div class="manga-fila" id="manga-filtros"><button class="btn">Todas</button><button class="btn suave">Leyendo</button><button class="btn suave">Terminado</button><button class="btn suave">Pendiente</button><button class="btn suave">Favoritas</button></div>
+    <div class="manga-fila"><span id="manga-nueva"><button type="button" class="btn" id="manga-crear">＋ Nueva obra</button></span><button type="button" class="btn suave" id="manga-azar">🎲 ¿Qué leemos juntos?</button></div>
+    <div id="manga-lista" class="manga-estante"></div></div>
+  <div id="manga-detalle" hidden></div>
+</section>
 <section id="sec-cartas" class="pagina" hidden><h2>Ábreme cuando…</h2><p class="sub">Cartas para cada momento</p><div class="rejilla" id="abre"></div></section>
 <section id="sec-suyas" class="pagina centro" hidden><h2>Tus cartas para mí</h2><p class="sub">Cada palabra tuya, guardada. Toca una para volver a leerla</p>
   <div class="rejilla" id="suyas"></div>
@@ -188,7 +221,8 @@ button.cancion.sonando::before{content:'❚❚'}
 </dialog>
 
 <script src="datos/datos.js"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/app.js?v=7"></script>
+<script src="js/mangas.js?v=1"></script>
 <script type="module" src="js/chat.js?v=3"></script>
 </body>
 </html>
