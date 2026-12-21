@@ -84,7 +84,7 @@ setInterval(()=>{if(!document.hidden&&P.length<60)nuevaP(Math.random()*innerWidt
 /* Sus cartas */
 function nombreCarta(){return 'Carta '+(D.suyas.length+1)}
 $('#fotosCartas').onchange=async e=>{let fallo=0;for(const f of e.target.files){try{D.suyas.push({titulo:nombreCarta(),fecha:'',texto:'',foto:await reducir(f,1600)})}catch(x){fallo++}}
-  e.target.value='';guardar();pintar();if(fallo)alert('No pude leer '+fallo+' foto(s). Prueba con JPG o PNG.')};
+  e.target.value='';guardar();pintar();automatico();if(fallo)alert('No pude leer '+fallo+' foto(s). Prueba con JPG o PNG.')};
 $('#escribir').onclick=()=>{D.suyas.push({titulo:nombreCarta(),fecha:'',texto:'',foto:''});guardar();abrirEditor();$('#edc').lastElementChild.scrollIntoView()};
 function editorCartas(){
   $('#edc').replaceChildren(...D.suyas.map((c,i)=>{const f=el('fieldset');
@@ -111,7 +111,8 @@ mostrar('sec-inicio');
 function bd(modo,fn){return new Promise((ok,no)=>{const r=indexedDB.open('nuestro-rincon',1);r.onupgradeneeded=()=>r.result.createObjectStore('b');r.onerror=()=>no(r.error);
   r.onsuccess=()=>{const t=r.result.transaction('b',modo),q=fn(t.objectStore('b'));t.oncomplete=()=>ok(q.result);t.onerror=()=>no(t.error)}})}
 let espera;
-function guardar(){D.version=Date.now();clearTimeout(espera);espera=setTimeout(async()=>{
+let sucio=false;
+function guardar(){sucio=true;D.version=Date.now();clearTimeout(espera);espera=setTimeout(async()=>{
   try{await bd('readwrite',s=>s.put(D,'borrador'));$('#estado').textContent='Borrador guardado en este dispositivo ✓ (falta publicarlo)'}
   catch(e){$('#estado').textContent='No se pudo guardar el borrador. Publica o descarga un respaldo antes de cerrar.'}},400)}
 function editores(){
@@ -130,7 +131,7 @@ $('#editar').onclick=()=>{editorCartas();document.querySelectorAll('[data-k]').f
 $('#nuevo').onclick=()=>{D.recuerdos.push({titulo:'Nuevo recuerdo',fecha:'',texto:'',foto:''});guardar();editores()};
 $('#mp3').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>6e6)return alert('Elige un MP3 de menos de 6 MB');const r=new FileReader();r.onload=()=>{D.musica=r.result;guardar()};r.readAsDataURL(f)};
 $('#listo').onclick=()=>$('#editor').close();
-$('#editor').addEventListener('close',()=>{pintar();contar()});
+$('#editor').addEventListener('close',()=>{pintar();contar();automatico()});
 /* Respaldo */
 $('#respaldo').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='respaldo-nuestro-rincon.json';document.body.append(a);a.click();a.remove()};
 $('#cargar').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
@@ -146,10 +147,19 @@ async function separar(url,carpeta){
   const nombre=[...new Uint8Array(h)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');
   return {ruta:carpeta+'/'+nombre+'.'+(EXT[m[1]]||'bin'),base64:m[2]};
 }
-$('#publicar').onclick=async()=>{
-  const usuario=$('#gh-usuario').value.trim(),repo=$('#gh-repo').value.trim(),token=$('#gh-token').value.trim(),estado=t=>$('#estado').textContent=t;
-  if(!usuario||!repo||!token)return estado('Completa tu usuario, el repositorio y el token.');
-  const boton=$('#publicar');boton.disabled=true;
+let publicando=false,pendiente=false,relojAviso;
+function aviso(t,fijo){const a=$('#aviso');a.textContent=t;a.hidden=false;clearTimeout(relojAviso);if(!fijo)relojAviso=setTimeout(()=>a.hidden=true,7000)}
+function automatico(){if(sucio&&$('#gh-recordar').checked&&$('#gh-token').value)publicar()}
+function recordar(){try{
+  if($('#gh-recordar').checked)localStorage.setItem('github-rincon',JSON.stringify([$('#gh-usuario').value.trim(),$('#gh-repo').value.trim(),$('#gh-token').value.trim()]));
+  else localStorage.removeItem('github-rincon')}catch(e){}}
+$('#gh-recordar').onchange=recordar;
+$('#publicar').onclick=()=>publicar();
+async function publicar(){
+  if(publicando){pendiente=true;return}
+  const usuario=$('#gh-usuario').value.trim(),repo=$('#gh-repo').value.trim(),token=$('#gh-token').value.trim(),estado=(t,fin)=>{$('#estado').textContent=t;if(!$('#editor').open)aviso(t,!fin)};
+  if(!usuario||!repo||!token)return estado('Completa tu usuario, el repositorio y el token.',true);
+  const boton=$('#publicar');boton.disabled=true;publicando=true;sucio=false;
   const api=async(ruta,cuerpo,metodo)=>{
     const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(usuario)}/${encodeURIComponent(repo)}${ruta}`,{method:metodo||(cuerpo?'POST':'GET'),cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},body:cuerpo&&JSON.stringify(cuerpo)});
     if(!r.ok)throw new Error(r.status===401?'El token no es válido o ya venció.':r.status===404?'No encontré el repositorio, o el token no tiene permiso sobre él.':r.status===403?'Al token le falta el permiso "Contents: Read and write".':'GitHub respondió con el error '+r.status+'.');
@@ -175,10 +185,10 @@ $('#publicar').onclick=async()=>{
     const commit=await api('/git/commits',{message:'Actualizar recuerdos',tree:tree.sha,parents:[ultimo]});
     await api('/git/refs/heads/'+rama,{sha:commit.sha},'PATCH');
     D.version=copia.version;clearTimeout(espera);await bd('readwrite',s=>s.put(D,'borrador')).catch(()=>{});
-    $('#gh-token').value='';estado('¡Publicado! ✓ La página se actualiza en uno o dos minutos.');
-  }catch(e){estado('No se pudo publicar. '+(e instanceof TypeError?'Revisa tu conexión a internet.':e.message))}
-  finally{boton.disabled=false}
-};
+    recordar();if(!$('#gh-recordar').checked)$('#gh-token').value='';estado('¡Publicado! ✓ La página se actualiza en uno o dos minutos.',true);
+  }catch(e){sucio=true;pendiente=false;estado('No se pudo publicar. '+(e instanceof TypeError?'Revisa tu conexión a internet.':e.message),true)}
+  finally{boton.disabled=false;publicando=false;if(pendiente){pendiente=false;automatico()}}
+}
 
 /* En internet, el editor solo aparece si la dirección termina en ?editar */
 const puedeEditar=location.protocol==='file:'||new URLSearchParams(location.search).has('editar');
@@ -187,6 +197,7 @@ if(location.hostname.endsWith('.github.io')){$('#gh-usuario').value=location.hos
 (async()=>{
   if(!puedeEditar){$('#editar').remove();$('#subir').remove()}
   else try{const b=await bd('readonly',s=>s.get('borrador'));if(b&&b.version>D.version)D=b}catch(e){}
+  if(puedeEditar)try{const g=JSON.parse(localStorage.getItem('github-rincon'));if(g){$('#gh-usuario').value=g[0];$('#gh-repo').value=g[1];$('#gh-token').value=g[2];$('#gh-recordar').checked=true}}catch(e){}
   D.suyas=D.suyas||[];
   pintar();contar();
 })();
