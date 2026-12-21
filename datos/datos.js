@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797836036620,
+  "version": 1797836897126,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -275,7 +275,7 @@ window.DATOS = {
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
-  "razones": "Tu risa\nComo me miras\nLo bien que me haces sentir\nQue contigo hasta lo aburrido es divertido\nTu forma de cuidar a los demás",
+  "razones": "Tu risa\ntu voz\nLo bien que me haces sentir\nTu forma de cuidar a los demás\nQue contigo puedo ser yo mismo\nCómo me escuchas cuando lo necesito\nLa paz que siento cuando hablamos\nQue haces divertido hasta lo más aburrido\nTu forma de cuidar a los que quieres\nTus ocurrencias\nQue celebras mis logros como si fueran tuyos\nLa paciencia que me tienes\nTus mensajes que me sacan una sonrisa\nLo mucho que te esfuerzas por tus sueños\nQue me cuentas tu día con todos los detalles\nQue me haces querer ser mejor\ntus dibujos\nLas cartas que me has escrito\nTu nobleza\nQue te acuerdas de las cosas pequeñas que me importan\nLo valiente que eres cuando algo te cuesta\nQue podemos arreglar las cosas hablando\nQue sigues eligiéndome",
   "cupones": "Vale por un abrazo eterno\nVale por una cena preparada por mí\nVale por una tarde de películas que tú eliges\nVale por un masaje\nVale por ganar una discusión\nVale por un helado sorpresa",
   "suenos": "Ver un amanecer juntos\nHacer un viaje a la playa\nConocer un país nuevo de la mano\nAcampar y mirar las estrellas\nCocinar una receta difícil, aunque salga mal\nBailar bajo la lluvia\nPintar un cuadro entre los dos\nIr a un concierto \nEscribirnos cartas para abrir en un año\nAdoptar una mascota juntos\nTener nuestro propio hogar\nHacer un pícnic al atardecer\nVer una maratón de películas en pijama\nSembrar una planta y cuidarla entre los dos\nConocer un pueblo cercano sin planear nada\nAprender algo nuevo juntos\nArmar un álbum con nuestras fotos impresas\nCelebrar un aniversario en un lugar especial\nEnvejecer juntos y seguir riéndonos de lo mismo",
   "canciones": "Nuestra  canción|\nLa que me recuerda a ti |",
@@ -334,5 +334,6 @@ window.DATOS = {
         }
       ]
     }
-  ]
+  ],
+  "pistas": []
 };
