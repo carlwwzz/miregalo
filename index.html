@@ -33,6 +33,20 @@ button.cancion.sonando::before{content:'❚❚'}
 @media (max-width:600px){#escena .libro{aspect-ratio:6/5.8}}
 #vcont .polar{margin:auto;max-width:320px}#vcont .texto{font-size:16px;overflow:visible}
 </style>
+<style>
+#chat-entrar{display:grid;gap:12px;max-width:320px;margin:auto}
+#chat-entrar input,#chat-texto{font:inherit;font-size:16px;padding:13px 18px;border-radius:30px;border:2px solid var(--rosa1);background:#ffffffd9;color:var(--vino);min-width:0}
+#chat-caja{max-width:520px;margin:auto}
+#chat-log{height:min(52vh,480px);overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:26px;background:#ffffff73;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #fff;box-shadow:0 14px 32px -18px #7a355080;text-align:left}
+.burbuja-chat{align-self:flex-start;max-width:80%;background:#fff;padding:10px 14px 6px;border-radius:20px 20px 20px 6px;white-space:pre-wrap;overflow-wrap:anywhere;animation:entrar .35s}
+.burbuja-chat.mio{align-self:flex-end;background:linear-gradient(135deg,#ff8fb3,#e8608e);color:#fff;border-radius:20px 20px 6px 20px}
+.burbuja-chat small{display:block;text-align:right;font-size:11px;opacity:.75}
+.burbuja-chat small button{border:0;background:none;color:inherit;font-size:11px;text-decoration:underline;margin-left:8px}
+.chat-dia{align-self:center;font-size:12px;opacity:.7}
+#chat-emojis{display:flex;justify-content:center;gap:4px;margin:10px 0}#chat-emojis button{border:0;background:none;font-size:24px}
+#chat-enviar{display:flex;gap:8px}#chat-texto{flex:1}
+#chat-estado,#chat-error{font-size:14px;font-weight:700;margin:8px 0}
+</style>
 </head>
 <body class="cerrado">
 <canvas id="fx"></canvas>
@@ -43,7 +57,7 @@ button.cancion.sonando::before{content:'❚❚'}
   <p>Toca el sobre para abrirlo</p>
 </div>
 
-<nav aria-label="Secciones"><button type="button" class="marca" data-ir="sec-inicio">💗 nuestro<em>rincón</em></button><div class="enlaces"><span id="burbuja"></span><button type="button" data-ir="sec-fotos">Fotos</button><button type="button" data-ir="sec-dibujos">Dibujos</button><button type="button" data-ir="sec-cartas">Cartas</button><button type="button" data-ir="sec-suyas">Tus cartas</button><button type="button" data-ir="sec-razones">Razones</button><button type="button" data-ir="sec-cupones">Cupones</button><button type="button" data-ir="sec-suenos">Sueños</button><button type="button" data-ir="sec-canciones">Canciones</button></div><button type="button" class="cta" data-ir="sec-libro">Nuestro libro</button></nav>
+<nav aria-label="Secciones"><button type="button" class="marca" data-ir="sec-inicio">💗 nuestro<em>rincón</em></button><div class="enlaces"><span id="burbuja"></span><button type="button" data-ir="sec-chat">Chat 💬</button><button type="button" data-ir="sec-fotos">Fotos</button><button type="button" data-ir="sec-dibujos">Dibujos</button><button type="button" data-ir="sec-cartas">Cartas</button><button type="button" data-ir="sec-suyas">Tus cartas</button><button type="button" data-ir="sec-razones">Razones</button><button type="button" data-ir="sec-cupones">Cupones</button><button type="button" data-ir="sec-suenos">Sueños</button><button type="button" data-ir="sec-canciones">Canciones</button></div><button type="button" class="cta" data-ir="sec-libro">Nuestro libro</button></nav>
 
 <header class="pagina" id="sec-inicio">
   <p>Nuestro rincón</p>
@@ -54,6 +68,20 @@ button.cancion.sonando::before{content:'❚❚'}
 </header>
 
 <main>
+<section id="sec-chat" class="pagina centro" hidden><h2>Nuestro chat</h2><p class="sub">Solo tú y yo</p>
+  <form id="chat-entrar">
+    <input id="chat-correo" type="email" placeholder="Correo" autocomplete="username" required aria-label="Correo">
+    <input id="chat-clave" type="password" placeholder="Contraseña" autocomplete="current-password" required aria-label="Contraseña">
+    <button class="btn">Entrar 💗</button><p id="chat-error" role="status"></p>
+  </form>
+  <div id="chat-caja" hidden>
+    <div id="chat-log" aria-live="polite"></div>
+    <div id="chat-emojis"><button type="button">💗</button><button type="button">😘</button><button type="button">🥰</button><button type="button">🥺</button><button type="button">😂</button><button type="button">🌸</button></div>
+    <form id="chat-enviar"><input id="chat-texto" maxlength="1000" placeholder="Escribe un mensaje…" autocomplete="off" aria-label="Mensaje"><button class="btn">Enviar</button></form>
+    <p id="chat-estado" role="status"></p>
+    <button type="button" class="btn suave" id="chat-salir">Cerrar sesión</button>
+  </div>
+</section>
 <section id="sec-libro" class="pagina" hidden><h2>Nuestro libro</h2><p class="sub">Toca la página o desliza para pasarla</p>
   <div class="escena" id="escena"><div class="libro" id="libro"></div></div>
   <div style="text-align:center;margin-top:20px"><button type="button" class="btn" id="leer" hidden>🔍 Leer en grande</button></div>
@@ -61,7 +89,7 @@ button.cancion.sonando::before{content:'❚❚'}
 </section>
 <section id="sec-fotos" class="pagina" hidden><h2>Muro de recuerdos</h2><p class="sub">Toca una foto para verla grande</p><div class="muro" id="muro"></div>
   <div id="subir-album" style="margin-top:28px;text-align:center"><label class="btn" style="display:inline-block">📁 Nueva carpeta de fotos<input type="file" id="fotosAlbum" accept="image/*" multiple hidden></label></div></section>
-<section id="sec-dibujos" class="pagina centro" hidden><h2>Tus dibujos</h2><p class="sub">Amo tus dibujos espero recibir mas de ellos, pero no te preocupes solo si quieres</p>
+<section id="sec-dibujos" class="pagina centro" hidden><h2>Tus dibujos</h2><p class="sub">Mi galería favorita. Toca uno para verlo grande</p>
   <div class="muro" id="dibujos"></div>
   <div id="subir-dibujos" style="margin-top:28px"><p id="sin-dibujos" class="sub">Aún no hay dibujos en la galería 🎨</p><label class="btn" style="display:inline-block">＋ Subir dibujos<input type="file" id="fotosDibujos" accept="image/*" multiple hidden></label></div></section>
 <section id="sec-cartas" class="pagina" hidden><h2>Ábreme cuando…</h2><p class="sub">Cartas para cada momento</p><div class="rejilla" id="abre"></div></section>
@@ -118,5 +146,6 @@ button.cancion.sonando::before{content:'❚❚'}
 
 <script src="datos/datos.js"></script>
 <script src="js/app.js?v=6"></script>
+<script type="module" src="js/chat.js?v=1"></script>
 </body>
 </html>
