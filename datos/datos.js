@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797833761428,
+  "version": 1797833804622,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -168,7 +168,7 @@ window.DATOS = {
     {
       "titulo": "un mal momento",
       "fecha": "",
-      "texto": "la wawa sabe hacer magia JDHASD\n\nun momento dificil pero aun asi encontrabas ",
+      "texto": "la wawa sabe hacer magia JDHASD\n\nun momento dificil pero ahora le encontre un poco divertido ",
       "foto": "fotos/071ce42cf7226f85.jpg"
     }
   ],
