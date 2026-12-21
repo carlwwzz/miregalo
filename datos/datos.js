@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797832678966,
+  "version": 1797832699416,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -180,7 +180,7 @@ window.DATOS = {
       ]
     },
     {
-      "titulo": "Carpeta 2",
+      "titulo": "Fotitos de nosostros en genshin ",
       "fotos": [
         {
           "foto": "fotos/819c14d4bcb306b1.jpg"
