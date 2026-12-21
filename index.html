@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nuestro rincón 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="cerrado">
+<canvas id="fx"></canvas>
+
+<div id="entrada">
+  <h2>Tengo algo para ti, <span class="para"></span></h2>
+  <button class="sobre" id="sobre" aria-label="Abrir el sobre"><i class="papel">Te amo 💗</i><i class="frente"></i><i class="tapa"></i><i class="sello">💗</i></button>
+  <p>Toca el sobre para abrirlo</p>
+</div>
+
+<nav aria-label="Secciones"><button type="button" class="marca" data-ir="sec-inicio">💗 nuestro<em>rincón</em></button><div class="enlaces"><span id="burbuja"></span><button type="button" data-ir="sec-fotos">Fotos</button><button type="button" data-ir="sec-historia">Historia</button><button type="button" data-ir="sec-cartas">Cartas</button><button type="button" data-ir="sec-suyas">Tus cartas</button><button type="button" data-ir="sec-razones">Razones</button><button type="button" data-ir="sec-cupones">Cupones</button><button type="button" data-ir="sec-suenos">Sueños</button><button type="button" data-ir="sec-canciones">Canciones</button></div><button type="button" class="cta" data-ir="sec-libro">Nuestro libro</button></nav>
+
+<header class="pagina" id="sec-inicio">
+  <p>Nuestro rincón</p>
+  <h1><span class="de"></span> &amp; <span class="para"></span></h1>
+  <p>Llevamos escribiendo nuestra historia</p>
+  <div class="contador" id="contador"></div>
+  <button type="button" class="btn" data-ir="sec-libro">Abrir nuestro libro</button>
+</header>
+
+<main>
+<section id="sec-libro" class="pagina" hidden><h2>Nuestro libro</h2><p class="sub">Toca la página o desliza para pasarla</p>
+  <div class="escena" id="escena"><div class="libro" id="libro"></div></div>
+  <div class="controles"><button class="btn suave" id="ant">← Atrás</button><span id="num"></span><button class="btn suave" id="sig">Siguiente →</button></div>
+</section>
+<section id="sec-fotos" class="pagina" hidden><h2>Muro de recuerdos</h2><p class="sub">Toca una foto para verla grande</p><div class="muro" id="muro"></div></section>
+<section id="sec-historia" class="pagina" hidden><h2>Nuestra historia</h2><p class="sub">Paso a paso</p><div class="linea" id="linea"></div></section>
+<section id="sec-cartas" class="pagina" hidden><h2>Ábreme cuando…</h2><p class="sub">Cartas para cada momento</p><div class="rejilla" id="abre"></div></section>
+<section id="sec-suyas" class="pagina centro" hidden><h2>Tus cartas para mí</h2><p class="sub">Cada palabra tuya, guardada. Toca una para volver a leerla</p>
+  <div class="rejilla" id="suyas"></div>
+  <div id="subir"><p id="vacio" class="sub">Aún no hay cartas guardadas 💌</p><label class="btn">＋ Subir cartas<input type="file" id="fotosCartas" accept="image/*" multiple hidden></label> <button type="button" class="btn suave" id="escribir">✍️ Copiar una a texto</button></div></section>
+<section id="sec-razones" class="pagina centro" hidden><h2>El frasco de razones</h2><p class="sub">Tócalo para saber por qué te amo</p><button id="frasco" aria-label="Sacar una razón">🫙</button><div id="razon"></div></section>
+<section id="sec-cupones" class="pagina" hidden><h2>Cupones de amor</h2><p class="sub">Voltea uno y cóbralo cuando quieras</p><div class="rejilla" id="cupones"></div></section>
+<section id="sec-suenos" class="pagina" hidden><h2>Sueños por cumplir</h2><p class="sub">Márquenlos a medida que los vivan</p><div class="lista" id="suenos"></div></section>
+<section id="sec-canciones" class="pagina centro" hidden><h2>Nuestras canciones</h2><p class="sub">La banda sonora de los dos</p><div id="canciones"></div></section>
+</main>
+<footer class="script" style="font-size:30px">Continuará… 💞</footer>
+
+<button class="btn flotante" id="musica" hidden>🎵 Música</button>
+<button class="btn flotante" id="editar">✏️ Personalizar</button>
+<audio id="audio" loop></audio>
+
+<dialog id="ventana"><div id="vcont"></div><button class="btn" onclick="this.closest('dialog').close()">Cerrar</button></dialog>
+
+<dialog id="editor">
+  <h2>Personaliza</h2>
+  <label>Tu nombre<input data-k="de"></label>
+  <label>Su nombre o apodo<input data-k="para"></label>
+  <label>Desde cuándo están juntos<input type="date" data-k="fecha"></label>
+  <label>Tu carta<textarea rows="6" data-k="carta"></textarea></label>
+  <label>Recuerdos</label><div id="eds"></div>
+  <button class="btn suave" id="nuevo" type="button">+ Agregar recuerdo</button>
+  <label>Sus cartas</label><div id="edc"></div>
+  <label>Ábreme cuando (una por línea: título | mensaje)<textarea rows="4" data-k="abre"></textarea></label>
+  <label>Razones (una por línea)<textarea rows="4" data-k="razones"></textarea></label>
+  <label>Cupones (uno por línea)<textarea rows="4" data-k="cupones"></textarea></label>
+  <label>Sueños (uno por línea)<textarea rows="4" data-k="suenos"></textarea></label>
+  <label>Canciones (una por línea: nombre | enlace)<textarea rows="3" data-k="canciones"></textarea></label>
+  <label>Música de fondo (archivo MP3)<input type="file" id="mp3" accept="audio/*"></label>
+  <fieldset><legend><b>Guardar en GitHub</b></legend>
+    <label>Tu usuario de GitHub<input id="gh-usuario" autocomplete="off"></label>
+    <label>Nombre del repositorio<input id="gh-repo" autocomplete="off"></label>
+    <label>Token de acceso (no se guarda)<input type="password" id="gh-token" autocomplete="off"></label>
+  </fieldset>
+  <p id="estado" role="status" style="font-size:13px;font-weight:700"></p>
+  <div class="acciones">
+    <button class="btn" id="publicar" type="button">🚀 Publicar en GitHub</button>
+    <button class="btn suave" id="respaldo" type="button">💾 Descargar respaldo</button>
+    <label class="btn suave" style="text-align:center;margin:0">📂 Cargar respaldo<input type="file" id="cargar" accept=".json,.html" hidden></label>
+    <button class="btn suave" id="listo" type="button">Cerrar y ver</button>
+  </div>
+</dialog>
+
+<script src="datos/datos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

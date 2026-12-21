@@ -1,0 +1,192 @@
+const $=s=>document.querySelector(s);
+let D=window.DATOS;
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const lineas=t=>t.split('\n').map(x=>x.trim()).filter(Boolean);
+const fechaBonita=f=>f?new Date(f+'T12:00').toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'}):'';
+const imagen=r=>{if(r.foto){const i=el('img','img');i.src=r.foto;i.alt=r.titulo;return i}return el('div','img','💗')};
+function ventana(...nodos){$('#vcont').replaceChildren(...nodos);$('#ventana').showModal()}
+
+/* Libro */
+let pag=0,hojas=[];
+function armarLibro(){
+  const doble=innerWidth>=780;$('#escena').classList.toggle('ancho2',doble);
+  const tapa=el('div','cara tapa-libro');tapa.append(el('div',null,'♥'),el('div','script','Nuestra historia'),el('p',null,D.de+' & '+D.para));
+  const carta=el('div','cara');carta.append(el('h2',null,'Para '+D.para),el('div','texto',D.carta),el('p','script','Con amor, '+D.de));
+  const paginas=[tapa,carta];
+  D.recuerdos.forEach(r=>{const p=el('div','cara'),f=el('div','polar');f.append(imagen(r));p.append(f,el('h3','script',r.titulo),el('small',null,fechaBonita(r.fecha)),el('div','texto',r.texto));paginas.push(p)});
+  const fin=el('div','cara tapa-libro');fin.append(el('div','script','Y lo que falta…'),el('p',null,'💞'));paginas.push(fin);
+  const paso=doble?2:1;hojas=[];
+  for(let i=0;i<paginas.length;i+=paso){
+    const h=el('div','hoja'),atras=doble&&paginas[i+1]||el('div','cara');atras.classList.add('atras');h.append(paginas[i],atras);
+    const n=hojas.length;h.onclick=()=>ir(pag>n?n:n+1);hojas.push(h);
+  }
+  $('#libro').replaceChildren(...hojas);pag=Math.min(pag,hojas.length);ir(pag);
+}
+function ir(n){
+  const doble=$('#escena').classList.contains('ancho2'),max=doble?hojas.length:hojas.length-1;
+  pag=Math.max(0,Math.min(max,n));
+  hojas.forEach((h,i)=>{const v=i<pag;h.style.transform=v?'rotateY(-180deg)':'';h.style.zIndex=v?i+1:hojas.length-i;
+    h.style.opacity=!doble&&v?0:1;h.style.pointerEvents=!doble&&v?'none':''});
+  $('#libro').style.transform=doble&&pag===0?'translateX(-25%)':doble&&pag===hojas.length?'translateX(25%)':'';
+  $('#num').textContent=(pag+1)+' / '+(max+1);
+}
+$('#ant').onclick=()=>ir(pag-1);$('#sig').onclick=()=>ir(pag+1);
+let x0=null,deslizo=false;
+$('#escena').addEventListener('pointerdown',e=>{x0=e.clientX;deslizo=false});
+$('#escena').addEventListener('pointerup',e=>{const d=e.clientX-x0;if(Math.abs(d)>45){deslizo=true;ir(pag+(d<0?1:-1))}});
+$('#escena').addEventListener('click',e=>{if(deslizo)e.stopPropagation()},true);
+let anchoAntes=innerWidth>=780;
+addEventListener('resize',()=>{const a=innerWidth>=780;if(a!==anchoAntes){anchoAntes=a;pag=0;armarLibro()}});
+
+/* Resto de secciones */
+function pintar(){
+  document.querySelectorAll('.de').forEach(e=>e.textContent=D.de);
+  document.querySelectorAll('.para').forEach(e=>e.textContent=D.para);
+  armarLibro();
+  $('#muro').replaceChildren(...D.recuerdos.map(r=>{const b=el('button','polar');b.append(imagen(r),el('div',null,r.titulo));b.onclick=()=>ventana(imagen(r),el('h2',null,r.titulo),el('p',null,r.texto));return b}));
+  $('#linea').replaceChildren(...[...D.recuerdos].sort((a,b)=>a.fecha.localeCompare(b.fecha)).map(r=>{const h=el('div','hito');h.append(el('small',null,fechaBonita(r.fecha)),el('h3',null,r.titulo));return h}));
+  $('#abre').replaceChildren(...lineas(D.abre).map(l=>{const [t,...m]=l.split('|');const b=el('button','carta');b.append(el('span',null,'💌'),t.trim());b.onclick=()=>{ventana(el('h2',null,t.trim()),el('p',null,m.join('|').trim()));lluvia()};return b}));
+  $('#suyas').replaceChildren(...D.suyas.map((c,i)=>{const b=el('button','carta'),m=el('span','mini');b.style.animationDelay=i*.08+'s';
+    if(c.foto){const f=el('img');f.src=c.foto;f.alt='';m.append(f)}
+    b.append(m,c.titulo);if(c.fecha)b.append(el('small',null,fechaBonita(c.fecha)));
+    b.onclick=()=>{const n=[el('h2',null,c.titulo)];if(c.foto){const f=el('img','hojacarta');f.src=c.foto;f.alt=c.titulo;n.push(f)}if(c.texto)n.push(el('p',null,c.texto));ventana(...n);lluvia()};return b}));
+  if($('#vacio'))$('#vacio').hidden=D.suyas.length>0;
+  $('#cupones').replaceChildren(...lineas(D.cupones).map(t=>{const b=el('button','giro'),d=el('div');d.append(el('p',null,'🎟️'),el('p',null,t));b.append(d);b.onclick=()=>b.classList.toggle('vuelta');return b}));
+  $('#suenos').replaceChildren(...lineas(D.suenos).map(t=>{const l=el('label'),c=el('input');c.type='checkbox';try{c.checked=!!localStorage.getItem('sueno:'+t)}catch(e){}
+    c.onchange=()=>{try{c.checked?localStorage.setItem('sueno:'+t,1):localStorage.removeItem('sueno:'+t)}catch(e){}if(c.checked)lluvia()};l.append(c,el('span',null,t));return l}));
+  $('#canciones').replaceChildren(...lineas(D.canciones).map(l=>{const [n,u='']=l.split('|').map(x=>x.trim());const a=el(u.startsWith('http')?'a':'div','cancion',n);if(u.startsWith('http')){a.href=u;a.target='_blank';a.rel='noopener'}return a}));
+  $('#musica').hidden=!D.musica;if(D.musica&&$('#audio').getAttribute('src')!==D.musica)$('#audio').src=D.musica;
+}
+let ultima=-1;
+$('#frasco').onclick=()=>{const r=lineas(D.razones);if(!r.length)return;let i;do{i=Math.random()*r.length|0}while(r.length>1&&i===ultima);ultima=i;
+  const f=$('#frasco');f.classList.remove('mueve');void f.offsetWidth;f.classList.add('mueve');$('#razon').textContent=r[i];lluvia(14)};
+$('#musica').onclick=()=>{const a=$('#audio');a.paused?a.play():a.pause()};
+if(!window.DATOS)$('#entrada p').textContent='Hay un error en datos/datos.js. Reemplázalo por una copia correcta.';
+$('#sobre').onclick=()=>{$('#sobre').classList.add('abierto');lluvia(70);if(D.musica)$('#audio').play().catch(()=>{});
+  setTimeout(()=>{$('#entrada').classList.add('fuera');document.body.classList.remove('cerrado')},1900)};
+
+function contar(){
+  const i=new Date(D.fecha+'T00:00'),s=Math.max(0,(Date.now()-i)/1000|0)||0;
+  $('#contador').replaceChildren(...[['días',s/86400|0],['horas',s/3600%24|0],['minutos',s/60%60|0],['segundos',s%60]].map(([n,v])=>{const d=el('div');d.append(el('b',null,v),el('small',null,n));return d}));
+}
+setInterval(contar,1000);
+
+/* Animaciones: pétalos y corazones */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[];
+const medir=()=>{cv.width=innerWidth;cv.height=innerHeight};medir();addEventListener('resize',medir);
+const nuevaP=(x,y,vx,vy,t,vida)=>P.push({x,y,vx,vy,t,vida,s:12+Math.random()*14,g:Math.random()*6});
+function lluvia(n=36){for(let i=0;i<n;i++)nuevaP(innerWidth/2,innerHeight/2,(Math.random()-.5)*11,-Math.random()*10,['💗','💕','🌸','✨'][i%4],130)}
+addEventListener('pointerdown',e=>{for(let i=0;i<4;i++)nuevaP(e.clientX,e.clientY,(Math.random()-.5)*4,-2-Math.random()*3,'💗',55)});
+setInterval(()=>{if(!document.hidden&&P.length<60)nuevaP(Math.random()*innerWidth,-20,0,.7+Math.random(),'🌸',1600)},700);
+(function mover(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.vida-->0&&p.y<cv.height+40);
+  P.forEach(p=>{if(p.t!=='🌸'||p.vida<130&&p.vy<0)p.vy+=.18;p.x+=p.vx+Math.sin(p.g+=.02)*.6;p.y+=p.vy;cx.globalAlpha=Math.min(1,p.vida/40)*.85;cx.font=p.s+'px serif';cx.fillText(p.t,p.x,p.y)});
+  requestAnimationFrame(mover)})();
+/* Sus cartas */
+function nombreCarta(){return 'Carta '+(D.suyas.length+1)}
+$('#fotosCartas').onchange=async e=>{let fallo=0;for(const f of e.target.files){try{D.suyas.push({titulo:nombreCarta(),fecha:'',texto:'',foto:await reducir(f,1600)})}catch(x){fallo++}}
+  e.target.value='';guardar();pintar();if(fallo)alert('No pude leer '+fallo+' foto(s). Prueba con JPG o PNG.')};
+$('#escribir').onclick=()=>{D.suyas.push({titulo:nombreCarta(),fecha:'',texto:'',foto:''});guardar();abrirEditor();$('#edc').lastElementChild.scrollIntoView()};
+function editorCartas(){
+  $('#edc').replaceChildren(...D.suyas.map((c,i)=>{const f=el('fieldset');
+    const campo=(n,k,tipo)=>{const l=el('label',null,n),x=el(tipo==='area'?'textarea':'input');if(tipo==='date')x.type='date';if(tipo==='area')x.rows=4;x.value=c[k];x.oninput=()=>{c[k]=x.value;guardar()};l.append(x);f.append(l)};
+    if(c.foto){const m=el('img');m.src=c.foto;m.alt='';m.style.maxHeight='110px';f.append(m)}
+    campo('Título','titulo');campo('Fecha','fecha','date');campo('Texto (opcional)','texto','area');
+    const q=el('button','btn suave','Quitar carta');q.type='button';q.onclick=()=>{if(confirm('¿Quitar esta carta?')){D.suyas.splice(i,1);guardar();editorCartas()}};
+    f.append(q);return f}));
+}
+
+/* Secciones */
+function mostrar(id){
+  document.querySelectorAll('.pagina').forEach(s=>s.hidden=s.id!==id);
+  document.querySelectorAll('nav button').forEach(b=>{const activo=b.dataset.ir===id;activo?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(activo)b.scrollIntoView({block:'nearest',inline:'center'})});
+  scrollTo({top:0,behavior:'instant'});
+  moverBurbuja();
+}
+function moverBurbuja(){const b=$('.enlaces [aria-current]'),g=$('#burbuja');g.style.width=(b?b.offsetWidth:0)+'px';if(b)g.style.translate=b.offsetLeft+'px'}
+addEventListener('resize',moverBurbuja);document.fonts.ready.then(moverBurbuja);
+document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>mostrar(b.dataset.ir));
+mostrar('sec-inicio');
+
+/* Editor y guardado */
+function bd(modo,fn){return new Promise((ok,no)=>{const r=indexedDB.open('nuestro-rincon',1);r.onupgradeneeded=()=>r.result.createObjectStore('b');r.onerror=()=>no(r.error);
+  r.onsuccess=()=>{const t=r.result.transaction('b',modo),q=fn(t.objectStore('b'));t.oncomplete=()=>ok(q.result);t.onerror=()=>no(t.error)}})}
+let espera;
+function guardar(){D.version=Date.now();clearTimeout(espera);espera=setTimeout(async()=>{
+  try{await bd('readwrite',s=>s.put(D,'borrador'));$('#estado').textContent='Borrador guardado en este dispositivo ✓ (falta publicarlo)'}
+  catch(e){$('#estado').textContent='No se pudo guardar el borrador. Publica o descarga un respaldo antes de cerrar.'}},400)}
+function editores(){
+  $('#eds').replaceChildren(...D.recuerdos.map((r,i)=>{const f=el('fieldset');
+    const campo=(n,k,tipo)=>{const l=el('label',null,n),c=el(tipo==='area'?'textarea':'input');if(tipo==='date')c.type='date';c.value=r[k];c.oninput=()=>{r[k]=c.value;guardar()};l.append(c);f.append(l)};
+    campo('Título','titulo');campo('Fecha','fecha','date');campo('¿Qué pasó?','texto','area');
+    const l=el('label',null,r.foto?'Cambiar foto (ya hay una ✓)':'Foto'),a=el('input');a.type='file';a.accept='image/*';
+    a.onchange=async()=>{if(!a.files[0])return;try{r.foto=await reducir(a.files[0]);guardar();editores()}catch(e){alert('No pude leer esa foto. Prueba con una JPG o PNG.')}};l.append(a);
+    const q=el('button','btn suave','Quitar recuerdo');q.type='button';q.onclick=()=>{if(confirm('¿Quitar este recuerdo?')){D.recuerdos.splice(i,1);guardar();editores()}};
+    f.append(l,q);return f}));
+}
+async function reducir(archivo,max=1100){const b=await createImageBitmap(archivo),k=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.78)}
+document.querySelectorAll('[data-k]').forEach(c=>c.oninput=()=>{D[c.dataset.k]=c.value;guardar()});
+const abrirEditor=()=>$('#editar').onclick();
+$('#editar').onclick=()=>{editorCartas();document.querySelectorAll('[data-k]').forEach(c=>c.value=D[c.dataset.k]);editores();$('#editor').showModal()};
+$('#nuevo').onclick=()=>{D.recuerdos.push({titulo:'Nuevo recuerdo',fecha:'',texto:'',foto:''});guardar();editores()};
+$('#mp3').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>6e6)return alert('Elige un MP3 de menos de 6 MB');const r=new FileReader();r.onload=()=>{D.musica=r.result;guardar()};r.readAsDataURL(f)};
+$('#listo').onclick=()=>$('#editor').close();
+$('#editor').addEventListener('close',()=>{pintar();contar()});
+/* Respaldo */
+$('#respaldo').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='respaldo-nuestro-rincon.json';document.body.append(a);a.click();a.remove()};
+$('#cargar').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{let t=await f.text();if(f.name.endsWith('.html'))t=new DOMParser().parseFromString(t,'text/html').querySelector('#datos').textContent;
+    const n=JSON.parse(t);if(!Array.isArray(n.recuerdos))throw 0;n.suyas=n.suyas||[];delete n.regalo;D=n;guardar();$('#editor').close();$('#editar').onclick();$('#estado').textContent='Respaldo cargado ✓'}
+  catch(x){$('#estado').textContent='Ese archivo no es un respaldo válido.'}};
+
+/* Publicar en GitHub: las fotos y la música se guardan como archivos en sus carpetas */
+const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','audio/mpeg':'mp3','audio/mp3':'mp3','audio/mp4':'m4a','audio/x-m4a':'m4a','audio/ogg':'ogg','audio/wav':'wav'};
+async function separar(url,carpeta){
+  const m=/^data:([^;,]+);base64,(.*)$/.exec(url||'');if(!m)return null;
+  const h=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(m[2]));
+  const nombre=[...new Uint8Array(h)].slice(0,8).map(x=>x.toString(16).padStart(2,'0')).join('');
+  return {ruta:carpeta+'/'+nombre+'.'+(EXT[m[1]]||'bin'),base64:m[2]};
+}
+$('#publicar').onclick=async()=>{
+  const usuario=$('#gh-usuario').value.trim(),repo=$('#gh-repo').value.trim(),token=$('#gh-token').value.trim(),estado=t=>$('#estado').textContent=t;
+  if(!usuario||!repo||!token)return estado('Completa tu usuario, el repositorio y el token.');
+  const boton=$('#publicar');boton.disabled=true;
+  const api=async(ruta,cuerpo,metodo)=>{
+    const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(usuario)}/${encodeURIComponent(repo)}${ruta}`,{method:metodo||(cuerpo?'POST':'GET'),cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},body:cuerpo&&JSON.stringify(cuerpo)});
+    if(!r.ok)throw new Error(r.status===401?'El token no es válido o ya venció.':r.status===404?'No encontré el repositorio, o el token no tiene permiso sobre él.':r.status===403?'Al token le falta el permiso "Contents: Read and write".':'GitHub respondió con el error '+r.status+'.');
+    return r.json()};
+  try{
+    estado('Conectando con GitHub…');
+    const rama=(await api('')).default_branch;
+    const ultimo=(await api('/git/ref/heads/'+rama)).object.sha;
+    const base=(await api('/git/commits/'+ultimo)).tree.sha;
+    const copia=JSON.parse(JSON.stringify(D));copia.version=Date.now();
+    const lista=[...copia.recuerdos.map(r=>[r,'foto','fotos']),...copia.suyas.map(c=>[c,'foto','cartas']),[copia,'musica','musica']];
+    const arbol=[],hechos=new Set();
+    for(const [obj,clave,carpeta] of lista){
+      const a=await separar(obj[clave],carpeta);if(!a)continue;obj[clave]=a.ruta;
+      if(hechos.has(a.ruta))continue;hechos.add(a.ruta);
+      estado('Subiendo archivo '+hechos.size+'…');
+      const blob=await api('/git/blobs',{content:a.base64,encoding:'base64'});
+      arbol.push({path:a.ruta,mode:'100644',type:'blob',sha:blob.sha});
+    }
+    arbol.push({path:'datos/datos.js',mode:'100644',type:'blob',content:'window.DATOS = '+JSON.stringify(copia,null,2)+';\n'});
+    estado('Guardando cambios…');
+    const tree=await api('/git/trees',{base_tree:base,tree:arbol});
+    const commit=await api('/git/commits',{message:'Actualizar recuerdos',tree:tree.sha,parents:[ultimo]});
+    await api('/git/refs/heads/'+rama,{sha:commit.sha},'PATCH');
+    D.version=copia.version;clearTimeout(espera);await bd('readwrite',s=>s.put(D,'borrador')).catch(()=>{});
+    $('#gh-token').value='';estado('¡Publicado! ✓ La página se actualiza en uno o dos minutos.');
+  }catch(e){estado('No se pudo publicar. '+(e instanceof TypeError?'Revisa tu conexión a internet.':e.message))}
+  finally{boton.disabled=false}
+};
+
+/* En internet, el editor solo aparece si la dirección termina en ?editar */
+const puedeEditar=location.protocol==='file:'||new URLSearchParams(location.search).has('editar');
+if(location.hostname.endsWith('.github.io')){$('#gh-usuario').value=location.hostname.split('.')[0];$('#gh-repo').value=location.pathname.split('/')[1]||location.hostname}
+
+(async()=>{
+  if(!puedeEditar){$('#editar').remove();$('#subir').remove()}
+  else try{const b=await bd('readonly',s=>s.get('borrador'));if(b&&b.version>D.version)D=b}catch(e){}
+  D.suyas=D.suyas||[];
+  pintar();contar();
+})();
