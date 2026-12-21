@@ -32,7 +32,8 @@
   <div class="escena" id="escena"><div class="libro" id="libro"></div></div>
   <div class="controles"><button class="btn suave" id="ant">← Atrás</button><span id="num"></span><button class="btn suave" id="sig">Siguiente →</button></div>
 </section>
-<section id="sec-fotos" class="pagina" hidden><h2>Muro de recuerdos</h2><p class="sub">Toca una foto para verla grande</p><div class="muro" id="muro"></div></section>
+<section id="sec-fotos" class="pagina" hidden><h2>Muro de recuerdos</h2><p class="sub">Toca una foto para verla grande</p><div class="muro" id="muro"></div>
+  <div id="subir-album" style="margin-top:28px;text-align:center"><label class="btn" style="display:inline-block">📁 Nueva carpeta de fotos<input type="file" id="fotosAlbum" accept="image/*" multiple hidden></label></div></section>
 <section id="sec-dibujos" class="pagina centro" hidden><h2>Tus dibujos</h2><p class="sub">Mi galería favorita. Toca uno para verlo grande</p>
   <div class="muro" id="dibujos"></div>
   <div id="subir-dibujos" style="margin-top:28px"><p id="sin-dibujos" class="sub">Aún no hay dibujos en la galería 🎨</p><label class="btn" style="display:inline-block">＋ Subir dibujos<input type="file" id="fotosDibujos" accept="image/*" multiple hidden></label></div></section>
@@ -86,6 +87,6 @@
 </dialog>
 
 <script src="datos/datos.js"></script>
-<script src="js/app.js?v=3"></script>
+<script src="js/app.js?v=4"></script>
 </body>
 </html>
