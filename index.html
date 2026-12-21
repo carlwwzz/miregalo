@@ -17,7 +17,7 @@
   <p>Toca el sobre para abrirlo</p>
 </div>
 
-<nav aria-label="Secciones"><button type="button" class="marca" data-ir="sec-inicio">💗 nuestro<em>rincón</em></button><div class="enlaces"><span id="burbuja"></span><button type="button" data-ir="sec-fotos">Fotos</button><button type="button" data-ir="sec-historia">Historia</button><button type="button" data-ir="sec-cartas">Cartas</button><button type="button" data-ir="sec-suyas">Tus cartas</button><button type="button" data-ir="sec-razones">Razones</button><button type="button" data-ir="sec-cupones">Cupones</button><button type="button" data-ir="sec-suenos">Sueños</button><button type="button" data-ir="sec-canciones">Canciones</button></div><button type="button" class="cta" data-ir="sec-libro">Nuestro libro</button></nav>
+<nav aria-label="Secciones"><button type="button" class="marca" data-ir="sec-inicio">💗 nuestro<em>rincón</em></button><div class="enlaces"><span id="burbuja"></span><button type="button" data-ir="sec-fotos">Fotos</button><button type="button" data-ir="sec-dibujos">Dibujos</button><button type="button" data-ir="sec-cartas">Cartas</button><button type="button" data-ir="sec-suyas">Tus cartas</button><button type="button" data-ir="sec-razones">Razones</button><button type="button" data-ir="sec-cupones">Cupones</button><button type="button" data-ir="sec-suenos">Sueños</button><button type="button" data-ir="sec-canciones">Canciones</button></div><button type="button" class="cta" data-ir="sec-libro">Nuestro libro</button></nav>
 
 <header class="pagina" id="sec-inicio">
   <p>Nuestro rincón</p>
@@ -33,7 +33,9 @@
   <div class="controles"><button class="btn suave" id="ant">← Atrás</button><span id="num"></span><button class="btn suave" id="sig">Siguiente →</button></div>
 </section>
 <section id="sec-fotos" class="pagina" hidden><h2>Muro de recuerdos</h2><p class="sub">Toca una foto para verla grande</p><div class="muro" id="muro"></div></section>
-<section id="sec-historia" class="pagina" hidden><h2>Nuestra historia</h2><p class="sub">Paso a paso</p><div class="linea" id="linea"></div></section>
+<section id="sec-dibujos" class="pagina centro" hidden><h2>Tus dibujos</h2><p class="sub">Mi galería favorita. Toca uno para verlo grande</p>
+  <div class="muro" id="dibujos"></div>
+  <div id="subir-dibujos" style="margin-top:28px"><p id="sin-dibujos" class="sub">Aún no hay dibujos en la galería 🎨</p><label class="btn" style="display:inline-block">＋ Subir dibujos<input type="file" id="fotosDibujos" accept="image/*" multiple hidden></label></div></section>
 <section id="sec-cartas" class="pagina" hidden><h2>Ábreme cuando…</h2><p class="sub">Cartas para cada momento</p><div class="rejilla" id="abre"></div></section>
 <section id="sec-suyas" class="pagina centro" hidden><h2>Tus cartas para mí</h2><p class="sub">Cada palabra tuya, guardada. Toca una para volver a leerla</p>
   <div class="rejilla" id="suyas"></div>
@@ -61,6 +63,7 @@
   <label>Recuerdos</label><div id="eds"></div>
   <button class="btn suave" id="nuevo" type="button">+ Agregar recuerdo</button>
   <label>Sus cartas</label><div id="edc"></div>
+  <label>Sus dibujos</label><div id="edd"></div>
   <label>Ábreme cuando (una por línea: título | mensaje)<textarea rows="4" data-k="abre"></textarea></label>
   <label>Razones (una por línea)<textarea rows="4" data-k="razones"></textarea></label>
   <label>Cupones (uno por línea)<textarea rows="4" data-k="cupones"></textarea></label>
@@ -83,6 +86,6 @@
 </dialog>
 
 <script src="datos/datos.js"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>
