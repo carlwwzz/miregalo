@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797829681550,
+  "version": 1797830035472,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -88,9 +88,9 @@ window.DATOS = {
       "foto": "fotos/674033810da82aba.jpg"
     },
     {
-      "titulo": "Nuestra primera cita",
+      "titulo": "uno de nuestros primeros momentos",
       "fecha": "2025-02-14",
-      "texto": "¿A dónde fueron? ¿Qué pidieron? ¿De qué se rieron?",
+      "texto": "te acuerdas cuando hicimos el bug de la piedra en inazuma? JAJSJAJSJS\n\nFue muy divertido ese dia, y tambien de los primeros que pasamos juntos divirtiendonos\n\ny pensar que aun teniamos y tenemos muchas cosas por delante \n\nGracias por estar en mi vida wawita❤️\n",
       "foto": ""
     },
     {
