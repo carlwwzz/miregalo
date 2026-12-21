@@ -8,6 +8,7 @@ window.DATOS = {
     "suyas": [
     {"titulo": "Carta 1", "fecha": "", "texto": "", "foto": "cartas/0f8e1fae9c8a40559ab505fb77ea6e89.webp"},
     {"titulo": "Carta 2", "fecha": "", "texto": "", "foto": "cartas/9ca52fb4ddf44abf81f03de7445a9f7e.webp"}
+    {"titulo": "Carta 2", "fecha": "", "texto": "", "foto": "cartas/fb15676a20474a7ab87583c2e144da99.webp"}
   ],
   "recuerdos": [
     {
