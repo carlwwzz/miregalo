@@ -65,6 +65,7 @@ function pintar(){
     c.onchange=()=>{try{c.checked?localStorage.setItem('sueno:'+t,1):localStorage.removeItem('sueno:'+t)}catch(e){}if(c.checked)lluvia()};l.append(c,el('span',null,t));return l}));
   $('#canciones').replaceChildren(...lineas(D.canciones).map(l=>{const [n,u='']=l.split('|').map(x=>x.trim());const a=el(u.startsWith('http')?'a':'div','cancion',n);if(u.startsWith('http')){a.href=u;a.target='_blank';a.rel='noopener'}return a}));
   $('#canciones').prepend(...D.pistas.map(disco));marcar();
+  if(window.pintarMangas)pintarMangas();
   $('#musica').hidden=!D.musica;if(D.musica&&$('#audio').getAttribute('src')!==D.musica)$('#audio').src=D.musica;
 }
 let ultima=-1;
@@ -245,8 +246,10 @@ async function publicar(){
   const usuario=$('#gh-usuario').value.trim(),repo=$('#gh-repo').value.trim(),token=$('#gh-token').value.trim(),estado=(t,fin)=>{$('#estado').textContent=t;if(!$('#editor').open)aviso(t,!fin)};
   if(!usuario||!repo||!token)return estado('Completa tu usuario, el repositorio y el token.',true);
   const boton=$('#publicar');boton.disabled=true;publicando=true;sucio=false;
-  const api=async(ruta,cuerpo,metodo)=>{
+  const api=async(ruta,cuerpo,metodo,intento=0)=>{
     const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(usuario)}/${encodeURIComponent(repo)}${ruta}`,{method:metodo||(cuerpo?'POST':'GET'),cache:'no-store',headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},body:cuerpo&&JSON.stringify(cuerpo)});
+    if((r.status===403||r.status===429)&&intento<4){const t=await r.clone().text();
+      if(/rate limit|abuse/i.test(t)){const s=+r.headers.get('retry-after')||60;estado('GitHub pide una pausa. Sigo en '+s+' segundos, no cierres la página…');await new Promise(ok=>setTimeout(ok,s*1000));return api(ruta,cuerpo,metodo,intento+1)}}
     if(!r.ok)throw new Error(r.status===401?'El token no es válido o ya venció.':r.status===404?'No encontré el repositorio, o el token no tiene permiso sobre él.':r.status===403?'Al token le falta el permiso "Contents: Read and write".':'GitHub respondió con el error '+r.status+'.');
     return r.json()};
   try{
@@ -255,7 +258,7 @@ async function publicar(){
     const ultimo=(await api('/git/ref/heads/'+rama)).object.sha;
     const base=(await api('/git/commits/'+ultimo)).tree.sha;
     const copia=JSON.parse(JSON.stringify(D));copia.version=Date.now();
-    const lista=[...copia.recuerdos.map(r=>[r,'foto','fotos']),...copia.suyas.map(c=>[c,'foto','cartas']),...copia.dibujos.map(d=>[d,'foto','dibujos']),...copia.albumes.flatMap(a=>a.fotos.map(x=>[x,'foto','fotos'])),...copia.pistas.map(c=>[c,'audio','musica']),[copia,'musica','musica']];
+    const lista=[...copia.recuerdos.map(r=>[r,'foto','fotos']),...copia.suyas.map(c=>[c,'foto','cartas']),...copia.dibujos.map(d=>[d,'foto','dibujos']),...copia.albumes.flatMap(a=>a.fotos.map(x=>[x,'foto','fotos'])),...copia.pistas.map(c=>[c,'audio','musica']),...(copia.mangas||[]).flatMap(m=>Object.values(m.tomos).map(t=>[t,'foto','mangas'])),[copia,'musica','musica']];
     const arbol=[],hechos=new Set();
     const subidos=new Set(((await api('/git/trees/'+base+'?recursive=1')).tree||[]).map(x=>x.path));
     for(const [obj,clave,carpeta] of lista){
@@ -264,6 +267,7 @@ async function publicar(){
       estado('Subiendo archivo '+hechos.size+'…');
       const blob=await api('/git/blobs',{content:a.base64,encoding:'base64'});
       arbol.push({path:a.ruta,mode:'100644',type:'blob',sha:blob.sha});
+      if(hechos.size>30)await new Promise(ok=>setTimeout(ok,800));
     }
     arbol.push({path:'datos/datos.js',mode:'100644',type:'blob',content:'window.DATOS = '+JSON.stringify(copia,null,2)+';\n'});
     estado('Guardando cambios…');
