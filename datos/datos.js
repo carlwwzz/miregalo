@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797832070792,
+  "version": 1797832102522,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -122,6 +122,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "zoi ese...\n\nokey solo contigo mailov ",
       "foto": "fotos/47f724eca03f996a.jpg"
+    },
+    {
+      "titulo": "Nuevo recuerdo",
+      "fecha": "",
+      "texto": "",
+      "foto": ""
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
