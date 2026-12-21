@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797833804622,
+  "version": 1797833880595,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -170,6 +170,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "la wawa sabe hacer magia JDHASD\n\nun momento dificil pero ahora le encontre un poco divertido ",
       "foto": "fotos/071ce42cf7226f85.jpg"
+    },
+    {
+      "titulo": "old avatar de la wawa",
+      "fecha": "",
+      "texto": "ira que bonito avatar mol, pontelo otla ve\n\nasi volvemo al pasado viste\n",
+      "foto": "fotos/b9a52d3a69f7fa81.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
