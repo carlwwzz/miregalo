@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797832818671,
+  "version": 1797833047687,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -130,10 +130,10 @@ window.DATOS = {
       "foto": "fotos/9dbb7bf5c60d9912.jpg"
     },
     {
-      "titulo": "Nuevo recuerdo",
+      "titulo": "un lobo siempre cuida su loba",
       "fecha": "",
-      "texto": "",
-      "foto": ""
+      "texto": "AUUUUUUUUUUUUUU\n",
+      "foto": "fotos/ff9d7b11a90d87c9.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
