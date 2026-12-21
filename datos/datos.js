@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797832528921,
+  "version": 1797832617612,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -122,6 +122,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "zoi ese...\n\nokey solo contigo mailov ",
       "foto": "fotos/47f724eca03f996a.jpg"
+    },
+    {
+      "titulo": "fotito ",
+      "fecha": "",
+      "texto": "",
+      "foto": "fotos/819c14d4bcb306b1.jpg"
     },
     {
       "titulo": "Nuevo recuerdo",
