@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797831112302,
+  "version": 1797831463166,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -98,6 +98,12 @@ window.DATOS = {
       "fecha": "2025-08-20",
       "texto": "AMO escuchar tu voz, para mi no solo es la mas linda que he escuchado, tambien la unica que me hace sentir seguro y feliz.\n\nme olvido de todo solo con conversar y escuchar tus respuespuestas, risas y cuando te esfuerzas mucho para pronunciar bien una palabra o una frase que no pudiste decir correctamente en el momento\n\nmi parte favorita de escuchar tu voz es cuando de alguna manera me hace pensar que estoy cerca de ti, apesar de vivir tan lejos.\n\nteamo muzo wawita\n\n",
       "foto": "fotos/95fa7a938b030e09.jpg"
+    },
+    {
+      "titulo": "Me encanta jugar contigo",
+      "fecha": "",
+      "texto": "realmente me hace feliz pasar tiempo contigo jugando, se que muchas veces y actudo de forma inamdura contigo, y aun sigo trabajando en eso tristemente \n\npero quiero que sepas que nunca he dejado de querer jugar contigo en todo momento, me gustaria pasar mas tiempo solo contigo jugando y creando muchos recuerdos divertidos.\n\nespero me permitas seguir jugando contigo, teamo wawita.",
+      "foto": "fotos/b100ab94f566edd4.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
