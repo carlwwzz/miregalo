@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797833948112,
+  "version": 1797834016729,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -182,6 +182,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "como olvidar este en donde se me fue la manito por accidente mol, no fue culpa mia tu estabas en el camino\n",
       "foto": "fotos/81197fa4bd2a75fc.jpg"
+    },
+    {
+      "titulo": "fotito de tu casita",
+      "fecha": "",
+      "texto": "no recordaba esta casita, te quedo muy wonita mol`",
+      "foto": "fotos/ac585b50d36f5540.jpg"
     }
   ],
   "abre": "Ábreme cuando estés triste | Respira. No tienes que poder con todo sola, aquí estoy para ti.\nÁbreme cuando me extrañes | Yo también te estoy pensando. Llámame.\nÁbreme cuando no puedas dormir | Cierra los ojos y piensa en nuestro próximo plan.",
