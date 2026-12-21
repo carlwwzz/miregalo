@@ -47,6 +47,24 @@ button.cancion.sonando::before{content:'❚❚'}
 #chat-enviar{display:flex;gap:8px}#chat-texto{flex:1}
 #chat-estado,#chat-error{font-size:14px;font-weight:700;margin:8px 0}
 </style>
+<style>
+#sec-chat.dentro{padding-top:20px}#sec-chat.dentro>h2,#sec-chat.dentro>.sub{display:none}
+.chat-marco{border-radius:28px;overflow:hidden;background:#ffffff8c;border:1px solid #fff;box-shadow:0 18px 40px -20px #7a355090;display:flex;flex-direction:column;height:min(68vh,620px)}
+.chat-cabeza{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#ffffffc7;border-bottom:1px solid var(--rosa1)}
+#chat-otro{display:flex;align-items:center;gap:10px;font-size:17px;min-width:0}
+#chat-yo{border:0;background:none;padding:0;border-radius:50%;box-shadow:0 0 0 2px var(--rosa3)}
+.avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffb3cb,#eadcff);color:var(--vino);font-weight:700}
+.avatar.grande{width:110px;height:110px;font-size:44px}
+.chat-marco #chat-log{flex:1;height:auto;min-height:0;border:0;border-radius:0;box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.fila-chat{display:flex;align-items:flex-end;gap:8px;max-width:88%}.fila-chat .avatar{width:30px;height:30px;font-size:13px}.fila-chat .burbuja-chat{max-width:100%}
+.chat-marco #chat-emojis{margin:0;padding:4px;flex-wrap:wrap}#chat-emojis[hidden]{display:none}
+.chat-marco #chat-enviar{align-items:center;padding:10px;background:#ffffffc7}
+#chat-caras{border:0;background:none;font-size:26px}
+#chat-enviar .btn{padding:12px 18px}
+#perfil-form{display:flex;flex-direction:column;align-items:center;gap:12px}
+#perfil-nombre{width:100%;font:inherit;font-size:16px;padding:12px 18px;border-radius:30px;border:2px solid var(--rosa1);color:var(--vino)}
+@media (max-width:600px){.chat-marco{height:calc(100dvh - 210px);min-height:380px}#sec-chat.dentro{padding:14px 8px 30px}}
+</style>
 </head>
 <body class="cerrado">
 <canvas id="fx"></canvas>
@@ -75,13 +93,23 @@ button.cancion.sonando::before{content:'❚❚'}
     <button class="btn">Entrar 💗</button><p id="chat-error" role="status"></p>
   </form>
   <div id="chat-caja" hidden>
-    <div id="chat-log" aria-live="polite"></div>
-    <div id="chat-emojis"><button type="button">💗</button><button type="button">😘</button><button type="button">🥰</button><button type="button">🥺</button><button type="button">😂</button><button type="button">🌸</button></div>
-    <form id="chat-enviar"><input id="chat-texto" maxlength="1000" placeholder="Escribe un mensaje…" autocomplete="off" aria-label="Mensaje"><button class="btn">Enviar</button></form>
+    <div class="chat-marco">
+      <div class="chat-cabeza"><div id="chat-otro"></div><button type="button" id="chat-yo" aria-label="Editar mi perfil" title="Editar mi perfil"></button></div>
+      <div id="chat-log" aria-live="polite"></div>
+      <div id="chat-emojis" hidden><button type="button">💗</button><button type="button">😘</button><button type="button">🥰</button><button type="button">🥺</button><button type="button">😂</button><button type="button">😭</button><button type="button">🌸</button><button type="button">✨</button></div>
+      <form id="chat-enviar"><button type="button" id="chat-caras" aria-label="Emojis">😊</button><input id="chat-texto" maxlength="1000" placeholder="Mensaje…" autocomplete="off" aria-label="Mensaje"><button class="btn" aria-label="Enviar">➤</button></form>
+    </div>
     <p id="chat-estado" role="status"></p>
     <button type="button" class="btn suave" id="chat-salir">Cerrar sesión</button>
   </div>
 </section>
+<dialog id="perfil"><h2>Mi perfil</h2><form id="perfil-form">
+  <div id="perfil-vista"></div>
+  <label class="btn suave">📷 Elegir foto<input type="file" id="perfil-foto" accept="image/*" hidden></label>
+  <input id="perfil-nombre" maxlength="30" placeholder="Tu nombre o apodo" aria-label="Nombre">
+  <p id="perfil-error" role="status"></p>
+  <button class="btn">Guardar</button> <button type="button" class="btn suave" id="perfil-cerrar">Cancelar</button>
+</form></dialog>
 <section id="sec-libro" class="pagina" hidden><h2>Nuestro libro</h2><p class="sub">Toca la página o desliza para pasarla</p>
   <div class="escena" id="escena"><div class="libro" id="libro"></div></div>
   <div style="text-align:center;margin-top:20px"><button type="button" class="btn" id="leer" hidden>🔍 Leer en grande</button></div>
@@ -146,6 +174,6 @@ button.cancion.sonando::before{content:'❚❚'}
 
 <script src="datos/datos.js"></script>
 <script src="js/app.js?v=6"></script>
-<script type="module" src="js/chat.js?v=1"></script>
+<script type="module" src="js/chat.js?v=2"></script>
 </body>
 </html>
