@@ -65,15 +65,17 @@ function datos(correo){
   const p=perfiles[correo]||{};
   return {nombre:p.nombre||(correo===miCorreo()?'Yo':'Mi amor'),foto:p.foto||''};
 }
-function avatar(correo){
+function avatar(correo,clase=''){
   const {foto,nombre}=datos(correo);
-  if(foto){const i=el('img','avatar');i.src=foto;i.alt=nombre;return i}
-  return el('span','avatar',nombre.trim().charAt(0).toUpperCase()||'💗');
+  if(foto){const i=el('img','avatar '+clase);i.src=foto;i.alt=nombre;i.title='Ver foto';
+    i.onclick=e=>{e.stopPropagation();const g=el('img','foto-perfil');g.src=foto;g.alt=nombre;$('#vcont').replaceChildren(el('h2',null,nombre),g);$('#ventana').showModal()};return i}
+  return el('span','avatar '+clase,nombre.trim().charAt(0).toUpperCase()||'💗');
 }
-const elOtro=()=>Object.keys(perfiles).find(c=>c!==miCorreo())||(ultimo&&ultimo.docs.map(d=>d.data().de).find(c=>c!==miCorreo()))||'';
+/* La otra persona: quien escribió el último mensaje que no es mío; si no hay, el otro perfil */
+const elOtro=()=>{const de=ultimo&&ultimo.docs.map(d=>d.data().de).reverse().find(c=>c&&c!==miCorreo());return de||Object.keys(perfiles).find(c=>c!==miCorreo())||''};
 function cabecera(){
   const c=elOtro();
-  $('#chat-otro').replaceChildren(avatar(c),el('b',null,datos(c).nombre));
+  $('#chat-otro').replaceChildren(avatar(c,'cabeza'),el('b',null,datos(c).nombre));
   $('#chat-yo').replaceChildren(avatar(miCorreo()));
 }
 let fotoNueva='';
@@ -145,3 +147,20 @@ document.querySelectorAll('#chat-emojis button').forEach(b=>b.onclick=()=>{texto
 $('#chat-caras').onclick=()=>{$('#chat-emojis').hidden=!$('#chat-emojis').hidden};
 $('#chat-salir').onclick=()=>signOut(auth);
 $('nav [data-ir="sec-chat"]').addEventListener('click',()=>setTimeout(bajar,50));
+
+/* Tamaño del chat = lo que realmente se ve (también con el teclado abierto en el celular) */
+const vv=window.visualViewport,sec=$('#sec-chat');
+function ajustarChat(){
+  if(!sec.classList.contains('dentro')||sec.hidden)return;
+  const alto=vv?vv.height:innerHeight,arriba=vv?vv.offsetTop:0;
+  const top=Math.round($('nav').getBoundingClientRect().bottom+8);
+  sec.style.setProperty('--chat-top',top+'px');
+  sec.style.setProperty('--chat-h',Math.max(200,arriba+alto-top)+'px');
+  if(document.activeElement===texto)bajar();
+}
+if(vv){vv.addEventListener('resize',ajustarChat);vv.addEventListener('scroll',ajustarChat)}
+addEventListener('resize',ajustarChat);
+texto.addEventListener('focus',()=>setTimeout(ajustarChat,300));texto.addEventListener('blur',()=>setTimeout(ajustarChat,100));
+new MutationObserver(()=>{ajustarChat();bajar()}).observe(sec,{attributes:true,attributeFilter:['hidden','class']});
+document.querySelectorAll('nav [data-ir]').forEach(b=>b.addEventListener('click',()=>setTimeout(ajustarChat,80)));
+ajustarChat();
