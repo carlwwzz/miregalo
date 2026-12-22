@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797920683087,
+  "version": 1797920732930,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -397,7 +397,7 @@ window.DATOS = {
       "total": "",
       "estado": "Pendiente",
       "fav": false,
-      "enlace": "",
+      "enlace": "https://mangadex.org/title/c4ca02fb-8378-433b-8049-fbbea5d25cba/haimiya-senpai-wa-kowakute-kawaii",
       "nota1": "",
       "nota2": "",
       "comentario1": "",
