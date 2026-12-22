@@ -45,6 +45,11 @@ function verTomo(m,n){
   if(i>0)fila.append(boton('‹ Anterior',()=>verTomo(m,todos[i-1])));
   if(i<todos.length-1)fila.append(boton('Siguiente ›',()=>verTomo(m,todos[i+1])));
   nodos.push(fila);
+  const lector=el('div','manga-fila');nodos.push(lector);
+  (window.tienePDF?tienePDF(m,n):Promise.resolve(false)).then(si=>{
+    if(si){lector.append(boton('📖 Leer',async()=>{$('#ventana').close();await abrirLector(m,n)},'btn'),boton('Quitar mi PDF',async()=>{if(confirm('¿Quitar el PDF de este dispositivo?')){await quitarPDF(m,n);verTomo(m,n)}}))}
+    else{const l=archivos('📂 Cargar PDF de este tomo',async([f])=>{try{await guardarPDF(m,n,f);verTomo(m,n)}catch(x){alert(x.message||'No se pudo guardar el PDF en este dispositivo.')}},false,'btn');l.querySelector('input').accept='application/pdf,.pdf';lector.append(l,el('small',null,'Se guarda solo en este dispositivo, no se sube a internet.'))}
+  });
   if(editable()){
     const e=el('div','manga-fila');
     TOMO.forEach(x=>e.append(boton(x,()=>{m.tomos[n]={...m.tomos[n],estado:t.estado===x?'':x};guardar();pintarMangas();verTomo(m,n);if(x==='Leído')lluvia(14)},t.estado===x?'btn':'btn suave')));
