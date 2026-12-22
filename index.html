@@ -114,10 +114,15 @@ button.cancion.sonando::before{content:'❚❚'}
 #lec-zona{position:relative;flex:1;min-height:0;overflow:auto;display:flex;align-items:safe center;justify-content:safe center;touch-action:pan-x pan-y pinch-zoom}
 #lec-hojas{display:flex;align-items:center;justify-content:center;margin:auto}
 #lec-hojas canvas{display:block;background:#fff;box-shadow:0 6px 30px #000a}
-#lec-izq,#lec-der{position:fixed;top:56px;bottom:56px;width:22%;border:0;background:none;z-index:2;-webkit-tap-highlight-color:transparent}
+#lec-izq,#lec-der{position:fixed;top:var(--lt,56px);bottom:var(--lb,56px);width:22%;border:0;background:none;z-index:2;-webkit-tap-highlight-color:transparent}
 #lec-izq{left:0}#lec-der{right:0}
 .lec-pie{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#2a1a24}
 #lec-barra{flex:1;accent-color:#f27aa3}#lec-num{font-size:13px;min-width:70px;text-align:right}
+#lector.cascada #lec-izq,#lector.cascada #lec-der,#lector.cascada #lec-dir,#lector.cascada #lec-doble{display:none}
+#lector.cascada #lec-zona{display:block}
+#lector.cascada #lec-hojas{flex-direction:column;align-items:center;gap:0;margin:0 auto;width:max-content;min-width:100%}
+.cas-pag{background:#2a1a24;flex:none}.cas-pag canvas{display:block}
+.lec-barra{flex-wrap:wrap}.lec-barra b{min-width:70px}.lec-grupo{flex-wrap:wrap}
 #lec-msg{position:absolute;top:50%;left:0;right:0;text-align:center;pointer-events:none;font-weight:700}
 </style>
 </head>
@@ -239,7 +244,7 @@ button.cancion.sonando::before{content:'❚❚'}
 <script src="datos/datos.js"></script>
 <script src="js/app.js?v=7"></script>
 <script src="js/mangas.js?v=2"></script>
-<script type="module" src="js/lector.js?v=1"></script>
+<script type="module" src="js/lector.js?v=2"></script>
 <script type="module" src="js/chat.js?v=3"></script>
 </body>
 </html>
