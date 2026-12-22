@@ -59,6 +59,7 @@ button.cancion.sonando::before{content:'❚❚'}
 #chat-otro{display:flex;align-items:center;gap:10px;font-size:17px;min-width:0}
 #chat-yo{border:0;background:none;padding:0;border-radius:50%;box-shadow:0 0 0 2px var(--rosa3)}
 .avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffb3cb,#eadcff);color:var(--vino);font-weight:700}
+.avatar.cabeza{width:46px;height:46px;font-size:19px}.avatar[title]{cursor:pointer}.foto-perfil{width:min(80vw,320px);height:min(80vw,320px);object-fit:cover;border-radius:50%;display:block;margin:0 auto}
 .avatar.grande{width:110px;height:110px;font-size:44px}
 .chat-marco #chat-log{flex:1;height:auto;min-height:0;border:0;border-radius:0;box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .fila-chat{display:flex;align-items:flex-end;gap:8px;max-width:88%}.fila-chat .avatar{width:30px;height:30px;font-size:13px}.fila-chat .burbuja-chat{max-width:100%}
@@ -125,6 +126,20 @@ button.cancion.sonando::before{content:'❚❚'}
 .lec-barra{flex-wrap:wrap}.lec-barra b{min-width:70px}.lec-grupo{flex-wrap:wrap}
 #lec-msg{position:absolute;top:50%;left:0;right:0;text-align:center;pointer-events:none;font-weight:700}
 </style>
+<style>
+/* Chat a pantalla completa: la página no se mueve, solo la lista de mensajes */
+body:has(#sec-chat.dentro:not([hidden])){overflow:hidden;overscroll-behavior:none}
+body:has(#sec-chat.dentro:not([hidden])) footer{display:none}
+#sec-chat.dentro:not([hidden]){position:fixed;left:0;right:0;top:var(--chat-top,92px);height:var(--chat-h,calc(100dvh - 92px));min-height:0;max-width:none;margin:0;padding:0 12px 12px;display:flex;flex-direction:column;align-items:center;z-index:5;overflow:hidden}
+#sec-chat.dentro #chat-caja{flex:1;min-height:0;width:100%;max-width:1000px;margin:0;display:flex;flex-direction:column}
+#sec-chat.dentro .chat-marco{flex:1;height:auto;min-height:0}
+#sec-chat.dentro #chat-log{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#sec-chat.dentro #chat-estado{flex:none;margin:6px 0 0;text-align:center}#chat-estado:empty{display:none}
+.chat-der{display:flex;align-items:center;gap:10px}
+#chat-salir{border:0;border-radius:20px;background:#ffffffaa;color:var(--vino);padding:7px 14px;font-weight:700;font-size:13px}
+#sec-chat.dentro .burbuja-chat{max-width:min(75%,560px)}
+@media (max-width:600px){#sec-chat.dentro:not([hidden]){padding:0 6px 6px}#sec-chat.dentro .chat-marco{border-radius:22px}}
+</style>
 </head>
 <body class="cerrado">
 <canvas id="fx"></canvas>
@@ -154,14 +169,13 @@ button.cancion.sonando::before{content:'❚❚'}
   </form>
   <div id="chat-caja" hidden>
     <div class="chat-marco">
-      <div class="chat-cabeza"><div id="chat-otro"></div><button type="button" id="chat-yo" aria-label="Editar mi perfil" title="Editar mi perfil"></button></div>
+      <div class="chat-cabeza"><div id="chat-otro"></div><span class="chat-der"><button type="button" id="chat-salir" aria-label="Cerrar sesión" title="Cerrar sesión">Salir</button><button type="button" id="chat-yo" aria-label="Editar mi perfil" title="Editar mi perfil"></button></span></div>
       <div id="chat-log" aria-live="polite"></div>
       <div id="chat-grabando" hidden><button type="button" class="btn suave" id="grab-cancelar">Cancelar</button><b>🔴 <span id="grab-tiempo">0:00</span></b><button type="button" class="btn" id="grab-enviar">Enviar audio</button></div>
       <div id="chat-emojis" hidden><button type="button">💗</button><button type="button">😘</button><button type="button">🥰</button><button type="button">🥺</button><button type="button">😂</button><button type="button">😭</button><button type="button">🌸</button><button type="button">✨</button></div>
       <form id="chat-enviar"><button type="button" id="chat-caras" aria-label="Emojis">😊</button><label id="chat-adjunto" title="Enviar imagen">🖼️<input type="file" id="chat-foto" accept="image/*" multiple hidden aria-label="Enviar imagen"></label><button type="button" id="chat-mic" aria-label="Grabar audio">🎤</button><input id="chat-texto" maxlength="1000" placeholder="Mensaje…" autocomplete="off" aria-label="Mensaje"><button class="btn" aria-label="Enviar">➤</button></form>
     </div>
     <p id="chat-estado" role="status"></p>
-    <button type="button" class="btn suave" id="chat-salir">Cerrar sesión</button>
   </div>
 </section>
 <dialog id="perfil"><h2>Mi perfil</h2><form id="perfil-form">
@@ -245,6 +259,6 @@ button.cancion.sonando::before{content:'❚❚'}
 <script src="js/app.js?v=7"></script>
 <script src="js/mangas.js?v=2"></script>
 <script type="module" src="js/lector.js?v=2"></script>
-<script type="module" src="js/chat.js?v=3"></script>
+<script type="module" src="js/chat.js?v=5"></script>
 </body>
 </html>
