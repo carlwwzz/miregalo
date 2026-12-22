@@ -1,9 +1,9 @@
 window.DATOS = {
-  "version": 1797880003226,
+  "version": 1797919603646,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
-  "fecha": "2025-12-31",
+  "fecha": "2025-09-19",
   "musica": "",
   "carta": "Hice este rinconcito para guardar todo lo que hemos vivido.\n\nCada página tiene un pedacito de nosotros, y todavía quedan muchas por llenar.\n\nTe amo.",
   "suyas": [
