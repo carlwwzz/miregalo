@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797919603646,
+  "version": 1797919672763,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -83,19 +83,19 @@ window.DATOS = {
   "recuerdos": [
     {
       "titulo": "El día que nos conocimos",
-      "fecha": "2025-10-19",
+      "fecha": "",
       "texto": "ese dia conoci a la persona mas importante de mi vida,  y no sabia para nada lo afortunado que era de poder intercambiar palabras y risas contigo.\n\nhasta el dia de hoy sigo agradeciendole a ese yo del pasado que se le ocurrio entrar a ese grupo de DC. ",
       "foto": "fotos/674033810da82aba.jpg"
     },
     {
       "titulo": "uno de nuestros primeros momentos",
-      "fecha": "2025-02-14",
+      "fecha": "",
       "texto": "te acuerdas cuando hicimos el bug de la piedra en inazuma? JAJSJAJSJS\n\nFue muy divertido ese dia, y tambien de los primeros que pasamos juntos divirtiendonos\n\ny pensar que aun teniamos y tenemos muchas cosas por delante \n\nGracias por estar en mi vida wawita❤️\n",
       "foto": "fotos/a217d1779730d99e.jpg"
     },
     {
       "titulo": "Mi momento favorito",
-      "fecha": "2025-08-20",
+      "fecha": "",
       "texto": "AMO escuchar tu voz, para mi no solo es la mas linda que he escuchado, tambien la unica que me hace sentir seguro y feliz.\n\nme olvido de todo solo con conversar y escuchar tus respuespuestas, risas y cuando te esfuerzas mucho para pronunciar bien una palabra o una frase que no pudiste decir correctamente en el momento\n\nmi parte favorita de escuchar tu voz es cuando de alguna manera me hace pensar que estoy cerca de ti, apesar de vivir tan lejos.\n\nteamo muzo wawita\n\n",
       "foto": "fotos/95fa7a938b030e09.jpg"
     },
