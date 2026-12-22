@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797920018519,
+  "version": 1797920579937,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -386,6 +386,27 @@ window.DATOS = {
         "1": {
           "estado": "Lo tenemos",
           "foto": "mangas/e45928b9c175540d.jpg"
+        }
+      }
+    },
+    {
+      "titulo": "Haimiya-senpai wa Kowakute Kawaii",
+      "autor": "",
+      "genero": "",
+      "sinopsis": "",
+      "total": "",
+      "estado": "Pendiente",
+      "fav": false,
+      "enlace": "",
+      "nota1": "",
+      "nota2": "",
+      "comentario1": "",
+      "comentario2": "",
+      "agregado": 1797920572109,
+      "tomos": {
+        "1": {
+          "estado": "Lo tenemos",
+          "foto": "mangas/3cc7bf293cc49a24.jpg"
         }
       }
     }
