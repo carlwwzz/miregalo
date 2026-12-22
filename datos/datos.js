@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1797920609396,
+  "version": 1797920649058,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -411,6 +411,10 @@ window.DATOS = {
         "2": {
           "estado": "Lo tenemos",
           "foto": "mangas/b69a0709b941d4b7.jpg"
+        },
+        "3": {
+          "estado": "Lo tenemos",
+          "foto": "mangas/f1176ba0eb077601.jpg"
         }
       }
     }
