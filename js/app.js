@@ -186,7 +186,7 @@ let seccionActual='sec-inicio';
 function mostrar(id,desde){
   seccionActual=id;
   document.querySelectorAll('.pagina').forEach(s=>{s.hidden=s.id!==id;s.classList.remove('desde-der','desde-izq')});
-  if(desde){const n=document.getElementById(id);void n.offsetWidth;n.classList.add(desde);n.addEventListener('animationend',()=>n.classList.remove(desde),{once:true})}
+  if(desde){const n=document.getElementById(id);void n.offsetWidth;n.classList.add(desde)}
   document.querySelectorAll('nav button').forEach(b=>{const activo=b.dataset.ir===id;activo?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(activo)b.scrollIntoView({block:'nearest',inline:'center'})});
   scrollTo({top:0,behavior:'instant'});
   moverBurbuja();
