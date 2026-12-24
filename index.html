@@ -139,6 +139,15 @@ body:has(#sec-chat.dentro:not([hidden])) footer{display:none}
 #chat-salir{border:0;border-radius:20px;background:#ffffffaa;color:var(--vino);padding:7px 14px;font-weight:700;font-size:13px}
 #sec-chat.dentro .burbuja-chat{max-width:min(75%,560px)}
 @media (max-width:600px){#sec-chat.dentro:not([hidden]){padding:0 6px 6px}#sec-chat.dentro .chat-marco{border-radius:22px}}
+
+/* El navegador solo mueve la página en vertical; lo horizontal lo usa el deslizar entre secciones */
+body{touch-action:pan-y pinch-zoom}
+.enlaces{touch-action:pan-x pan-y}
+
+.pagina.desde-der{animation:desdeDer .38s cubic-bezier(.2,.8,.2,1)}
+.pagina.desde-izq{animation:desdeIzq .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes desdeDer{from{opacity:0;transform:translateX(70px)}}
+@keyframes desdeIzq{from{opacity:0;transform:translateX(-70px)}}
 </style>
 </head>
 <body class="cerrado">
