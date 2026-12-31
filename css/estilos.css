@@ -22,6 +22,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .frente{inset:0;background:#ffcedd;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2;border-radius:10px}
 .papel{left:20px;right:20px;top:14px;height:135px;background:#fff;border-radius:8px;z-index:1;transition:transform .8s .5s;font:700 24px 'Dancing Script';font-style:normal;padding-top:16px}
 .sello{left:50%;top:52%;translate:-50% -50%;font-size:42px;z-index:4;font-style:normal;animation:latido 1.2s infinite;transition:opacity .3s}
+.sobre.abierto{animation:none}
 .abierto .tapa{transform:rotateX(180deg);z-index:0}
 .abierto .papel{transform:translateY(-85px)}
 .abierto .sello{opacity:0}
