@@ -159,6 +159,7 @@ body{touch-action:pan-y pinch-zoom}
 .chat-marco #chat-enviar{margin:0 10px 10px;padding:6px 6px 6px 12px;border-radius:32px;background:linear-gradient(135deg,#ffffffc2,#ffffff66);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid #ffffffd9;box-shadow:inset 0 1px 2px #fff,inset 0 -8px 14px -10px #f27aa377,0 12px 26px -16px #7a3550}
 #chat-texto{background:transparent;border:0;border-radius:20px;padding:10px 8px;box-shadow:none;outline:none}
 #chat-texto:focus{background:#ffffff55}
+#chat-texto{resize:none;overflow-y:auto;max-height:120px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;align-self:center;display:block}
 #chat-enviar .btn{width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
 #chat-grabando{margin:0 10px 10px;border-radius:32px;background:linear-gradient(135deg,#ffffffc2,#ffffff66);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #ffffffd9}
 #chat-emojis{margin:0 10px 8px;border-radius:22px;background:linear-gradient(135deg,#ffffffc2,#ffffff66);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #ffffffd9;justify-content:center}
@@ -201,7 +202,7 @@ body{touch-action:pan-y pinch-zoom}
       <div id="chat-log" aria-live="polite"></div>
       <div id="chat-grabando" hidden><button type="button" class="btn suave" id="grab-cancelar">Cancelar</button><b>🔴 <span id="grab-tiempo">0:00</span></b><button type="button" class="btn" id="grab-enviar">Enviar audio</button></div>
       <div id="chat-emojis" hidden><button type="button">💗</button><button type="button">😘</button><button type="button">🥰</button><button type="button">🥺</button><button type="button">😂</button><button type="button">😭</button><button type="button">🌸</button><button type="button">✨</button></div>
-      <form id="chat-enviar"><button type="button" id="chat-caras" aria-label="Emojis">😊</button><label id="chat-adjunto" title="Enviar imagen">🖼️<input type="file" id="chat-foto" accept="image/*" multiple hidden aria-label="Enviar imagen"></label><button type="button" id="chat-mic" aria-label="Grabar audio">🎤</button><input id="chat-texto" maxlength="1000" placeholder="Mensaje…" autocomplete="off" aria-label="Mensaje"><button class="btn" aria-label="Enviar">➤</button></form>
+      <form id="chat-enviar"><button type="button" id="chat-caras" aria-label="Emojis">😊</button><label id="chat-adjunto" title="Enviar imagen">🖼️<input type="file" id="chat-foto" accept="image/*" multiple hidden aria-label="Enviar imagen"></label><button type="button" id="chat-mic" aria-label="Grabar audio">🎤</button><textarea id="chat-texto" rows="1" maxlength="1000" placeholder="Mensaje…" autocomplete="off" enterkeyhint="send" aria-label="Mensaje"></textarea><button class="btn" aria-label="Enviar">➤</button></form>
     </div>
     <p id="chat-estado" role="status"></p>
   </div>
@@ -300,6 +301,6 @@ document.write('<script src="datos/datos.js?t='+Date.now()+'"><\/script>')</scri
 <script src="js/app.js?v=9"></script>
 <script src="js/mangas.js?v=2"></script>
 <script type="module" src="js/lector.js?v=2"></script>
-<script type="module" src="js/chat.js?v=8"></script>
+<script type="module" src="js/chat.js?v=9"></script>
 </body>
 </html>
