@@ -210,9 +210,12 @@ body{touch-action:pan-y pinch-zoom}
   <div id="fondo-vista"></div>
   <label class="btn suave" style="display:inline-block">📷 Elegir imagen<input type="file" id="fondo-archivo" accept="image/*" hidden></label>
   <label class="fondo-suave">Suavizar fondo<input type="range" id="fondo-suave" min="0" max="70" value="20" aria-label="Suavizar fondo"></label>
+  <p id="fondo-origen" style="font-size:13px;font-weight:700"></p>
   <p id="fondo-error" role="status"></p>
-  <p style="font-size:12px;opacity:.7">Se guarda solo en este dispositivo.</p>
-  <button type="button" class="btn suave" id="fondo-quitar">Quitar fondo</button> <button type="button" class="btn" id="fondo-cerrar">Listo</button>
+  <div id="fondo-comp" hidden><button type="button" class="btn" id="fondo-compartir">🌐 Usar para los dos</button> <button type="button" class="btn suave" id="fondo-quitar-comp">Quitar el compartido</button>
+    <p style="font-size:12px;opacity:.75">Se publica en tu repositorio de GitHub, que es público: cualquiera con el enlace de la página podría ver esta imagen.</p></div>
+  <p style="font-size:12px;opacity:.7">La imagen que elijas aquí queda solo en este dispositivo, hasta que la compartas.</p>
+  <button type="button" class="btn suave" id="fondo-quitar">Quitar el mío</button> <button type="button" class="btn" id="fondo-cerrar">Listo</button>
 </dialog>
 <dialog id="perfil"><h2>Mi perfil</h2><form id="perfil-form">
   <div id="perfil-vista"></div>
@@ -293,9 +296,9 @@ body{touch-action:pan-y pinch-zoom}
 
 <script>/* Sin copias viejas: pide datos.js con la hora para que siempre llegue el último */
 document.write('<script src="datos/datos.js?t='+Date.now()+'"><\/script>')</script>
-<script src="js/app.js?v=7"></script>
+<script src="js/app.js?v=9"></script>
 <script src="js/mangas.js?v=2"></script>
 <script type="module" src="js/lector.js?v=2"></script>
-<script type="module" src="js/chat.js?v=6"></script>
+<script type="module" src="js/chat.js?v=7"></script>
 </body>
 </html>
