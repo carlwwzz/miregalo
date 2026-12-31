@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1798005322157,
+  "version": 1798693954499,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -120,6 +120,12 @@ window.DATOS = {
       "fecha": "",
       "texto": "",
       "foto": "cartas/939c77398f267aa6.jpg"
+    },
+    {
+      "titulo": "Carta 20",
+      "fecha": "",
+      "texto": "",
+      "foto": "cartas/d65aca1f18ab636e.jpg"
     }
   ],
   "recuerdos": [
