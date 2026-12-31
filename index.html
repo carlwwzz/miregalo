@@ -139,6 +139,19 @@ body:has(#sec-chat.dentro:not([hidden])) footer{display:none}
 #chat-salir{border:0;border-radius:20px;background:#ffffffaa;color:var(--vino);padding:7px 14px;font-weight:700;font-size:13px}
 #sec-chat.dentro .burbuja-chat{max-width:min(75%,560px)}
 @media (max-width:600px){#sec-chat.dentro:not([hidden]){padding:0 6px 6px}#sec-chat.dentro .chat-marco{border-radius:22px}}
+/* Chat a pantalla completa: sin barra de secciones (se navega deslizando o con el botón ←) */
+nav{transition:transform .5s cubic-bezier(.4,.1,.2,1),opacity .4s}
+body:has(#sec-chat.dentro:not([hidden])) nav{transform:translateY(-140%);opacity:0;pointer-events:none;visibility:hidden;transition:transform .5s cubic-bezier(.4,.1,.2,1),opacity .4s,visibility 0s .5s}
+body:has(#sec-chat.dentro:not([hidden])) .flotante{display:none!important}
+#sec-chat.anima{transition:top .5s cubic-bezier(.4,.1,.2,1),height .5s cubic-bezier(.4,.1,.2,1)}
+#sec-chat.dentro:not([hidden]){top:var(--chat-top,0px);padding:0!important}
+#sec-chat.dentro #chat-caja{max-width:none}
+#sec-chat.dentro .chat-marco{border-radius:0;border:0;box-shadow:none}
+#sec-chat.dentro .chat-cabeza{padding-top:max(10px,env(safe-area-inset-top))}
+#chat-volver{border:0;border-radius:50%;width:38px;height:38px;flex:none;background:#ffffffaa;color:var(--vino);font-size:20px;font-weight:700;margin-right:8px;display:none}
+#sec-chat.dentro #chat-volver{display:inline-grid;place-items:center}
+.chat-cabeza{align-items:center}
+
 
 /* El navegador solo mueve la página en vertical; lo horizontal lo usa el deslizar entre secciones */
 body{touch-action:pan-y pinch-zoom}
@@ -198,7 +211,7 @@ body{touch-action:pan-y pinch-zoom}
   </form>
   <div id="chat-caja" hidden>
     <div class="chat-marco">
-      <div class="chat-cabeza"><div id="chat-otro"></div><span class="chat-der"><button type="button" id="chat-fondo-btn" aria-label="Fondo del chat" title="Fondo del chat">🎨</button><button type="button" id="chat-salir" aria-label="Cerrar sesión" title="Cerrar sesión">Salir</button><button type="button" id="chat-yo" aria-label="Editar mi perfil" title="Editar mi perfil"></button></span></div>
+      <div class="chat-cabeza"><button type="button" id="chat-volver" aria-label="Volver al inicio" title="Volver al inicio">←</button><div id="chat-otro"></div><span class="chat-der"><button type="button" id="chat-fondo-btn" aria-label="Fondo del chat" title="Fondo del chat">🎨</button><button type="button" id="chat-salir" aria-label="Cerrar sesión" title="Cerrar sesión">Salir</button><button type="button" id="chat-yo" aria-label="Editar mi perfil" title="Editar mi perfil"></button></span></div>
       <div id="chat-log" aria-live="polite"></div>
       <div id="chat-grabando" hidden><button type="button" class="btn suave" id="grab-cancelar">Cancelar</button><b>🔴 <span id="grab-tiempo">0:00</span></b><button type="button" class="btn" id="grab-enviar">Enviar audio</button></div>
       <div id="chat-emojis" hidden><button type="button">💗</button><button type="button">😘</button><button type="button">🥰</button><button type="button">🥺</button><button type="button">😂</button><button type="button">😭</button><button type="button">🌸</button><button type="button">✨</button></div>
@@ -301,6 +314,6 @@ document.write('<script src="datos/datos.js?t='+Date.now()+'"><\/script>')</scri
 <script src="js/app.js?v=9"></script>
 <script src="js/mangas.js?v=2"></script>
 <script type="module" src="js/lector.js?v=2"></script>
-<script type="module" src="js/chat.js?v=9"></script>
+<script type="module" src="js/chat.js?v=11"></script>
 </body>
 </html>
