@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1798694461345,
+  "version": 1798757480147,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -464,5 +464,10 @@ window.DATOS = {
         }
       }
     }
-  ]
+  ],
+  "fondoChat": {
+    "img": "fondo/27f12f87815148dc.jpg",
+    "suave": 20,
+    "ajuste": "cover"
+  }
 };
