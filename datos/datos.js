@@ -1,5 +1,5 @@
 window.DATOS = {
-  "version": 1798758421179,
+  "version": 1798760708371,
   "regalo": false,
   "de": "pollito",
   "para": "wawita",
@@ -126,6 +126,42 @@ window.DATOS = {
       "fecha": "",
       "texto": "",
       "foto": "cartas/d65aca1f18ab636e.jpg"
+    },
+    {
+      "titulo": "Carta 21",
+      "fecha": "",
+      "texto": "",
+      "foto": "cartas/0561660c2ad87dda.jpg"
+    },
+    {
+      "titulo": "Carta 22",
+      "fecha": "",
+      "texto": "",
+      "foto": "cartas/fcafb81a95d62ad9.jpg"
+    },
+    {
+      "titulo": "Carta 23",
+      "fecha": "",
+      "texto": "",
+      "foto": "cartas/b27e6d852d2d803f.jpg"
+    },
+    {
+      "titulo": "Carta 24",
+      "fecha": "",
+      "texto": "",
+      "foto": "cartas/219bc8f08679d542.jpg"
+    },
+    {
+      "titulo": "Carta 25",
+      "fecha": "",
+      "texto": "",
+      "foto": "cartas/89d751e430e29cd7.jpg"
+    },
+    {
+      "titulo": "Carta 26",
+      "fecha": "",
+      "texto": "",
+      "foto": "cartas/bee14292a167e2b9.jpg"
     }
   ],
   "recuerdos": [
@@ -468,6 +504,6 @@ window.DATOS = {
   "fondoChat": {
     "img": "fondo/654f191fbb48b8a1.jpg",
     "suave": 20,
-    "ajuste": "cover"
+    "ajuste": "contain"
   }
 };
