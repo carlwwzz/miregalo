@@ -170,15 +170,20 @@ const marcoChat=$('.chat-marco');
 const leerFondo=()=>{try{return JSON.parse(localStorage.getItem('chat-fondo')||'null')||{}}catch(e){return {}}};
 const guardarFondo=f=>{try{localStorage.setItem('chat-fondo',JSON.stringify(f));return true}catch(e){return false}};
 function aplicarFondo(){
-  const f=leerFondo(),suave=(f.suave??20)/100;
-  marcoChat.classList.toggle('con-fondo',!!f.img);
-  if(f.img)marcoChat.style.setProperty('--chat-img','url("'+f.img+'")');else marcoChat.style.removeProperty('--chat-img');
+  const f=leerFondo(),c=(typeof D!=='undefined'&&D.fondoChat)||{},img=f.img||c.img,suave=(f.suave??c.suave??20)/100,ajuste=(f.img?f.ajuste:c.ajuste)||'cover';
+  marcoChat.classList.toggle('con-fondo',!!img);
+  if(img)marcoChat.style.setProperty('--chat-img','url("'+img+'")');else marcoChat.style.removeProperty('--chat-img');
   marcoChat.style.setProperty('--suave',suave);
-  $('#fondo-vista').style.backgroundImage=f.img?'url("'+f.img+'")':'';
+  const vista=$('#fondo-vista');marcoChat.style.setProperty('--chat-fit',ajuste);
+  vista.style.setProperty('--chat-img',img?'url("'+img+'")':'none');vista.style.setProperty('--suave',suave);vista.style.setProperty('--chat-fit',ajuste);
+  if(marcoChat.clientHeight>50)vista.style.setProperty('--proporcion',marcoChat.clientWidth+'/'+marcoChat.clientHeight);
+  $('#fondo-ajuste').value=ajuste;
+  $('#fondo-origen').textContent=f.img?'Fondo: solo en este dispositivo':c.img?'Fondo compartido: lo ven los dos':'Sin fondo';
   $('#fondo-suave').value=Math.round(suave*100);
 }
-$('#chat-fondo-btn').onclick=()=>{$('#fondo-error').textContent='';aplicarFondo();$('#fondo').showModal()};
+$('#chat-fondo-btn').onclick=()=>{$('#fondo-error').textContent='';aplicarFondo();$('#fondo-comp').hidden=!document.getElementById('editar');$('#fondo').showModal()};
 $('#fondo-cerrar').onclick=()=>$('#fondo').close();
+$('#fondo-ajuste').onchange=e=>{const f=leerFondo();if(f.img){f.ajuste=e.target.value;guardarFondo(f)}else if(D.fondoChat){D.fondoChat.ajuste=e.target.value;guardar()}aplicarFondo()};
 $('#fondo-suave').oninput=e=>{const f=leerFondo();f.suave=+e.target.value;guardarFondo(f);aplicarFondo()};
 $('#fondo-quitar').onclick=()=>{const f=leerFondo();delete f.img;guardarFondo(f);aplicarFondo()};
 $('#fondo-archivo').onchange=async e=>{
@@ -194,3 +199,16 @@ $('#fondo-archivo').onchange=async e=>{
   }catch(x){$('#fondo-error').textContent='No pude leer esa imagen. Prueba con JPG o PNG.'}
 };
 aplicarFondo();
+window.aplicarFondoChat=aplicarFondo;
+
+/* Compartir el fondo: solo quien tiene el token (el que edita) lo publica en GitHub */
+$('#fondo-compartir').onclick=()=>{
+  const f=leerFondo(),img=f.img||(D.fondoChat&&D.fondoChat.img);
+  if(!img){$('#fondo-error').textContent='Primero elige una imagen.';return}
+  D.fondoChat={img,suave:f.suave??(D.fondoChat&&D.fondoChat.suave)??20,ajuste:f.img?f.ajuste||'cover':(D.fondoChat&&D.fondoChat.ajuste)||'cover'};
+  delete f.img;delete f.suave;delete f.ajuste;guardarFondo(f);guardar();aplicarFondo();
+  const auto=$('#gh-recordar').checked&&$('#gh-token').value;
+  if(auto)automatico();
+  $('#fondo-error').textContent=auto?'Publicando… espera el aviso "¡Publicado!".':'Listo en este dispositivo. Para que lo vea ella, toca Personalizar → Publicar en GitHub.';
+};
+$('#fondo-quitar-comp').onclick=()=>{if(!D.fondoChat)return;delete D.fondoChat;guardar();aplicarFondo();if($('#gh-recordar').checked&&$('#gh-token').value)automatico();$('#fondo-error').textContent='Fondo compartido quitado.'};
