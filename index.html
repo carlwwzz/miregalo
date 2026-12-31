@@ -57,7 +57,7 @@ button.cancion.sonando::before{content:'❚❚'}
 .chat-marco{border-radius:28px;overflow:hidden;background:#ffffff8c;border:1px solid #fff;box-shadow:0 18px 40px -20px #7a355090;display:flex;flex-direction:column;height:min(68vh,620px)}
 .chat-cabeza{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#ffffffc7;border-bottom:1px solid var(--rosa1)}
 #chat-otro{display:flex;align-items:center;gap:10px;font-size:17px;min-width:0}
-#chat-yo{border:0;background:none;padding:0;border-radius:50%;box-shadow:0 0 0 2px var(--rosa3)}
+#chat-yo{width:46px;height:46px;flex:none;border:0;background:none;padding:0;border-radius:50%;box-shadow:0 0 0 2px var(--rosa3);display:grid;place-items:center;line-height:0;overflow:hidden}#chat-yo .avatar{width:100%;height:100%;font-size:19px;display:flex;vertical-align:top}#chat-otro .avatar.cabeza{box-shadow:0 0 0 2px var(--rosa3)}
 .avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffb3cb,#eadcff);color:var(--vino);font-weight:700}
 .avatar.cabeza{width:46px;height:46px;font-size:19px}.avatar[title]{cursor:pointer}.foto-perfil{width:min(80vw,320px);height:min(80vw,320px);object-fit:cover;border-radius:50%;display:block;margin:0 auto}
 .avatar.grande{width:110px;height:110px;font-size:44px}
@@ -140,10 +140,9 @@ body:has(#sec-chat.dentro:not([hidden])) footer{display:none}
 #sec-chat.dentro .burbuja-chat{max-width:min(75%,560px)}
 @media (max-width:600px){#sec-chat.dentro:not([hidden]){padding:0 6px 6px}#sec-chat.dentro .chat-marco{border-radius:22px}}
 /* Chat a pantalla completa: sin barra de secciones (se navega deslizando o con el botón ←) */
-nav{transition:transform .5s cubic-bezier(.4,.1,.2,1),opacity .4s}
-body:has(#sec-chat.dentro:not([hidden])) nav{transform:translateY(-140%);opacity:0;pointer-events:none;visibility:hidden;transition:transform .5s cubic-bezier(.4,.1,.2,1),opacity .4s,visibility 0s .5s}
+nav{transition:transform .5s cubic-bezier(.4,.1,.2,1)}
+body:has(#sec-chat.dentro:not([hidden])) nav{transform:translateY(-140%);pointer-events:none;visibility:hidden;transition:transform .5s cubic-bezier(.4,.1,.2,1),visibility 0s .5s}
 body:has(#sec-chat.dentro:not([hidden])) .flotante{display:none!important}
-#sec-chat.anima{transition:top .5s cubic-bezier(.4,.1,.2,1),height .5s cubic-bezier(.4,.1,.2,1)}
 #sec-chat.dentro:not([hidden]){top:var(--chat-top,0px);padding:0!important}
 #sec-chat.dentro #chat-caja{max-width:none}
 #sec-chat.dentro .chat-marco{border-radius:0;border:0;box-shadow:none}
@@ -314,6 +313,6 @@ document.write('<script src="datos/datos.js?t='+Date.now()+'"><\/script>')</scri
 <script src="js/app.js?v=9"></script>
 <script src="js/mangas.js?v=2"></script>
 <script type="module" src="js/lector.js?v=2"></script>
-<script type="module" src="js/chat.js?v=11"></script>
+<script type="module" src="js/chat.js?v=13"></script>
 </body>
 </html>
