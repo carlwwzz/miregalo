@@ -155,14 +155,12 @@ $('nav [data-ir="sec-chat"]').addEventListener('click',()=>setTimeout(bajar,50))
 /* Tamaño del chat = lo que realmente se ve (también con el teclado abierto en el celular) */
 const vv=window.visualViewport,sec=$('#sec-chat');
 function ajustarChat(){
-  if(!sec.classList.contains('dentro')||sec.hidden){sec._ini=false;if(sec.classList.contains('anima'))sec.classList.remove('anima');return}
-  if(sec._anim)return;
-  const alto=vv?vv.height:innerHeight,arriba=vv?vv.offsetTop:0;
+  if(!sec.classList.contains('dentro')||sec.hidden){sec._ini=false;return}
+    const alto=vv?vv.height:innerHeight,arriba=vv?vv.offsetTop:0;
   const poner=top=>{sec.style.setProperty('--chat-top',top+'px');sec.style.setProperty('--chat-h',Math.max(200,arriba+alto-top)+'px')};
-  if(!sec._ini){ /* al entrar: nace donde estaba la barra y sube mientras la barra se esconde */
-    sec._ini=true;sec._anim=true;poner(Math.max(60,Math.round($('nav').getBoundingClientRect().bottom+8)));
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{sec.classList.add('anima');poner(0);setTimeout(()=>{sec.classList.remove('anima');sec._anim=false;ajustarChat()},600)}));
-    return}
+  if(!sec._ini){ /* al entrar: sube desde donde estaba la barra (solo transform, sin recalcular el diseño) */
+    sec._ini=true;const d=Math.max(60,Math.round($('nav').getBoundingClientRect().bottom+8));
+    if(sec.animate)sec.animate([{transform:'translate3d(0,'+d+'px,0)'},{transform:'translate3d(0,0,0)'}],{duration:500,easing:'cubic-bezier(.4,.1,.2,1)'})}
   poner(0);
   if(document.activeElement===texto)bajar();
 }
