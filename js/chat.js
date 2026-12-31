@@ -164,3 +164,33 @@ texto.addEventListener('focus',()=>setTimeout(ajustarChat,300));texto.addEventLi
 new MutationObserver(()=>{ajustarChat();bajar()}).observe(sec,{attributes:true,attributeFilter:['hidden','class']});
 document.querySelectorAll('nav [data-ir]').forEach(b=>b.addEventListener('click',()=>setTimeout(ajustarChat,80)));
 ajustarChat();
+
+/* Fondo del chat: una imagen guardada solo en este dispositivo */
+const marcoChat=$('.chat-marco');
+const leerFondo=()=>{try{return JSON.parse(localStorage.getItem('chat-fondo')||'null')||{}}catch(e){return {}}};
+const guardarFondo=f=>{try{localStorage.setItem('chat-fondo',JSON.stringify(f));return true}catch(e){return false}};
+function aplicarFondo(){
+  const f=leerFondo(),suave=(f.suave??20)/100;
+  marcoChat.classList.toggle('con-fondo',!!f.img);
+  if(f.img)marcoChat.style.setProperty('--chat-img','url("'+f.img+'")');else marcoChat.style.removeProperty('--chat-img');
+  marcoChat.style.setProperty('--suave',suave);
+  $('#fondo-vista').style.backgroundImage=f.img?'url("'+f.img+'")':'';
+  $('#fondo-suave').value=Math.round(suave*100);
+}
+$('#chat-fondo-btn').onclick=()=>{$('#fondo-error').textContent='';aplicarFondo();$('#fondo').showModal()};
+$('#fondo-cerrar').onclick=()=>$('#fondo').close();
+$('#fondo-suave').oninput=e=>{const f=leerFondo();f.suave=+e.target.value;guardarFondo(f);aplicarFondo()};
+$('#fondo-quitar').onclick=()=>{const f=leerFondo();delete f.img;guardarFondo(f);aplicarFondo()};
+$('#fondo-archivo').onchange=async e=>{
+  const archivo=e.target.files[0];e.target.value='';if(!archivo)return;
+  try{
+    const b=await createImageBitmap(archivo);let lado=1400,q=.8,url;
+    do{const k=Math.min(1,lado/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));
+      c.getContext('2d').drawImage(b,0,0,c.width,c.height);url=c.toDataURL('image/jpeg',q);lado*=.8;q-=.05}
+    while(url.length>900000&&lado>300);
+    const f=leerFondo();f.img=url;f.suave=f.suave??20;
+    if(!guardarFondo(f)){$('#fondo-error').textContent='No hay espacio para guardar esa imagen. Prueba con otra más pequeña.';return}
+    $('#fondo-error').textContent='';aplicarFondo();
+  }catch(x){$('#fondo-error').textContent='No pude leer esa imagen. Prueba con JPG o PNG.'}
+};
+aplicarFondo();
