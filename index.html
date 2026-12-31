@@ -149,6 +149,25 @@ body{touch-action:pan-y pinch-zoom}
 @keyframes desdeDer{from{opacity:0;transform:translateX(70px)}}
 @keyframes desdeIzq{from{opacity:0;transform:translateX(-70px)}}
 </style>
+<style>
+/* Chat: cristal líquido */
+.chat-marco{--suave:.2;background:linear-gradient(rgba(255,255,255,var(--suave)),rgba(255,255,255,var(--suave))),var(--chat-img,linear-gradient(160deg,#ffdbe8,#f1e4ff 60%,#ffe9f1));background-size:cover;background-position:center;border:1px solid #ffffffd9}
+.chat-marco:not(.con-fondo){--suave:0}
+.chat-cabeza{background:linear-gradient(135deg,#ffffffbf,#ffffff66);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border-bottom:1px solid #ffffffb3;box-shadow:inset 0 1px 1px #fff}
+.burbuja-chat{background:linear-gradient(135deg,#ffffffd9,#ffffff73);-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);border:1px solid #ffffffcc;box-shadow:inset 0 1px 1px #fff,inset 0 -8px 14px -10px #f27aa366,0 10px 22px -14px #7a3550cc}
+.burbuja-chat.mio{background:linear-gradient(135deg,#ff8fb3e6,#e8608ebf);border:1px solid #ffffff99;color:#fff;box-shadow:inset 0 1.5px 2px #ffffffaa,inset 0 -10px 16px -10px #b8326a99,0 12px 24px -14px #c2457399}
+.chat-marco #chat-enviar{margin:0 10px 10px;padding:6px 6px 6px 12px;border-radius:32px;background:linear-gradient(135deg,#ffffffc2,#ffffff66);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid #ffffffd9;box-shadow:inset 0 1px 2px #fff,inset 0 -8px 14px -10px #f27aa377,0 12px 26px -16px #7a3550}
+#chat-texto{background:transparent;border:0;border-radius:20px;padding:10px 8px;box-shadow:none;outline:none}
+#chat-texto:focus{background:#ffffff55}
+#chat-enviar .btn{width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
+#chat-grabando{margin:0 10px 10px;border-radius:32px;background:linear-gradient(135deg,#ffffffc2,#ffffff66);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #ffffffd9}
+#chat-emojis{margin:0 10px 8px;border-radius:22px;background:linear-gradient(135deg,#ffffffc2,#ffffff66);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #ffffffd9;justify-content:center}
+.chat-dia{opacity:1!important;background:#ffffffb3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:20px;padding:3px 12px;color:var(--vino)}
+#chat-fondo-btn{border:0;border-radius:20px;background:#ffffffaa;padding:6px 10px;font-size:16px}
+#fondo-vista{width:100%;aspect-ratio:3/4;max-height:34vh;margin:0 auto 14px;border-radius:18px;background:linear-gradient(160deg,#ffdbe8,#f1e4ff 60%,#ffe9f1) center/cover;border:1px solid #fff;box-shadow:0 10px 24px -14px #7a3550}
+.fondo-suave{display:flex;flex-direction:column;gap:6px;margin:14px 0;font-weight:700;font-size:13px}.fondo-suave input{accent-color:#f27aa3}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.burbuja-chat{background:#fffffff2}.burbuja-chat.mio{background:#ee6f9b}}
+</style>
 </head>
 <body class="cerrado">
 <canvas id="fx"></canvas>
@@ -178,7 +197,7 @@ body{touch-action:pan-y pinch-zoom}
   </form>
   <div id="chat-caja" hidden>
     <div class="chat-marco">
-      <div class="chat-cabeza"><div id="chat-otro"></div><span class="chat-der"><button type="button" id="chat-salir" aria-label="Cerrar sesión" title="Cerrar sesión">Salir</button><button type="button" id="chat-yo" aria-label="Editar mi perfil" title="Editar mi perfil"></button></span></div>
+      <div class="chat-cabeza"><div id="chat-otro"></div><span class="chat-der"><button type="button" id="chat-fondo-btn" aria-label="Fondo del chat" title="Fondo del chat">🎨</button><button type="button" id="chat-salir" aria-label="Cerrar sesión" title="Cerrar sesión">Salir</button><button type="button" id="chat-yo" aria-label="Editar mi perfil" title="Editar mi perfil"></button></span></div>
       <div id="chat-log" aria-live="polite"></div>
       <div id="chat-grabando" hidden><button type="button" class="btn suave" id="grab-cancelar">Cancelar</button><b>🔴 <span id="grab-tiempo">0:00</span></b><button type="button" class="btn" id="grab-enviar">Enviar audio</button></div>
       <div id="chat-emojis" hidden><button type="button">💗</button><button type="button">😘</button><button type="button">🥰</button><button type="button">🥺</button><button type="button">😂</button><button type="button">😭</button><button type="button">🌸</button><button type="button">✨</button></div>
@@ -187,6 +206,14 @@ body{touch-action:pan-y pinch-zoom}
     <p id="chat-estado" role="status"></p>
   </div>
 </section>
+<dialog id="fondo"><h2>Fondo del chat</h2>
+  <div id="fondo-vista"></div>
+  <label class="btn suave" style="display:inline-block">📷 Elegir imagen<input type="file" id="fondo-archivo" accept="image/*" hidden></label>
+  <label class="fondo-suave">Suavizar fondo<input type="range" id="fondo-suave" min="0" max="70" value="20" aria-label="Suavizar fondo"></label>
+  <p id="fondo-error" role="status"></p>
+  <p style="font-size:12px;opacity:.7">Se guarda solo en este dispositivo.</p>
+  <button type="button" class="btn suave" id="fondo-quitar">Quitar fondo</button> <button type="button" class="btn" id="fondo-cerrar">Listo</button>
+</dialog>
 <dialog id="perfil"><h2>Mi perfil</h2><form id="perfil-form">
   <div id="perfil-vista"></div>
   <label class="btn suave">📷 Elegir foto<input type="file" id="perfil-foto" accept="image/*" hidden></label>
@@ -264,10 +291,11 @@ body{touch-action:pan-y pinch-zoom}
   </div>
 </dialog>
 
-<script src="datos/datos.js"></script>
+<script>/* Sin copias viejas: pide datos.js con la hora para que siempre llegue el último */
+document.write('<script src="datos/datos.js?t='+Date.now()+'"><\/script>')</script>
 <script src="js/app.js?v=7"></script>
 <script src="js/mangas.js?v=2"></script>
 <script type="module" src="js/lector.js?v=2"></script>
-<script type="module" src="js/chat.js?v=5"></script>
+<script type="module" src="js/chat.js?v=6"></script>
 </body>
 </html>
