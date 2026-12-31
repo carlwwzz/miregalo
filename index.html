@@ -151,7 +151,7 @@ body{touch-action:pan-y pinch-zoom}
 </style>
 <style>
 /* Chat: cristal líquido */
-.chat-marco{--suave:.2;background:linear-gradient(rgba(255,255,255,var(--suave)),rgba(255,255,255,var(--suave))),var(--chat-img,linear-gradient(160deg,#ffdbe8,#f1e4ff 60%,#ffe9f1));background-size:cover;background-position:center;border:1px solid #ffffffd9}
+.chat-marco,#fondo-vista{--suave:.2;background:linear-gradient(rgba(255,255,255,var(--suave)),rgba(255,255,255,var(--suave))),var(--chat-img,none),linear-gradient(160deg,#ffdbe8,#f1e4ff 60%,#ffe9f1);background-size:cover,var(--chat-fit,cover),cover;background-position:center;background-repeat:no-repeat;border:1px solid #ffffffd9}
 .chat-marco:not(.con-fondo){--suave:0}
 .chat-cabeza{background:linear-gradient(135deg,#ffffffbf,#ffffff66);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border-bottom:1px solid #ffffffb3;box-shadow:inset 0 1px 1px #fff}
 .burbuja-chat{background:linear-gradient(135deg,#ffffff8c,#ffffff40);-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);border:1px solid #ffffffcc;box-shadow:inset 0 1px 1px #fff,inset 0 -8px 14px -10px #f27aa366,0 10px 22px -14px #7a3550cc}
@@ -164,8 +164,8 @@ body{touch-action:pan-y pinch-zoom}
 #chat-emojis{margin:0 10px 8px;border-radius:22px;background:linear-gradient(135deg,#ffffffc2,#ffffff66);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #ffffffd9;justify-content:center}
 .chat-dia{opacity:1!important;background:#ffffffb3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:20px;padding:3px 12px;color:var(--vino)}
 #chat-fondo-btn{border:0;border-radius:20px;background:#ffffffaa;padding:6px 10px;font-size:16px}
-#fondo-vista{width:100%;aspect-ratio:3/4;max-height:34vh;margin:0 auto 14px;border-radius:18px;background:linear-gradient(160deg,#ffdbe8,#f1e4ff 60%,#ffe9f1) center/cover;border:1px solid #fff;box-shadow:0 10px 24px -14px #7a3550}
-.fondo-suave{display:flex;flex-direction:column;gap:6px;margin:14px 0;font-weight:700;font-size:13px}.fondo-suave input{accent-color:#f27aa3}
+#fondo-vista{width:100%;aspect-ratio:var(--proporcion,3/4);max-height:30vh;margin:0 auto 14px;border-radius:18px;border:1px solid #fff;box-shadow:0 10px 24px -14px #7a3550}
+.fondo-suave{display:flex;flex-direction:column;gap:6px;margin:14px 0;font-weight:700;font-size:13px}.fondo-suave input{accent-color:#f27aa3}#fondo{max-height:92vh;overflow-y:auto}.fondo-suave select{padding:8px;border-radius:12px;border:1px solid #fff;background:#ffffffb3;font:inherit;color:var(--vino)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.burbuja-chat{background:#fffffff2}.burbuja-chat.mio{background:#ee6f9b}}
 </style>
 </head>
@@ -209,6 +209,7 @@ body{touch-action:pan-y pinch-zoom}
 <dialog id="fondo"><h2>Fondo del chat</h2>
   <div id="fondo-vista"></div>
   <label class="btn suave" style="display:inline-block">📷 Elegir imagen<input type="file" id="fondo-archivo" accept="image/*" hidden></label>
+  <label class="fondo-suave">Ajuste de la imagen<select id="fondo-ajuste"><option value="cover">Llenar todo (recorta los bordes)</option><option value="contain">Completa (se ve entera)</option></select></label>
   <label class="fondo-suave">Suavizar fondo<input type="range" id="fondo-suave" min="0" max="70" value="20" aria-label="Suavizar fondo"></label>
   <p id="fondo-origen" style="font-size:13px;font-weight:700"></p>
   <p id="fondo-error" role="status"></p>
@@ -299,6 +300,6 @@ document.write('<script src="datos/datos.js?t='+Date.now()+'"><\/script>')</scri
 <script src="js/app.js?v=9"></script>
 <script src="js/mangas.js?v=2"></script>
 <script type="module" src="js/lector.js?v=2"></script>
-<script type="module" src="js/chat.js?v=7"></script>
+<script type="module" src="js/chat.js?v=8"></script>
 </body>
 </html>
