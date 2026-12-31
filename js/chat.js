@@ -139,11 +139,14 @@ $('#chat-entrar').onsubmit=async e=>{
 $('#chat-enviar').onsubmit=e=>{
   e.preventDefault();
   const t=texto.value.trim();if(!t||!auth.currentUser)return;
-  texto.value='';estado.textContent='';
+  texto.value='';ajustarTexto();estado.textContent='';
   addDoc(collection(db,'chat'),{de:auth.currentUser.email,texto:t,cuando:serverTimestamp()})
     .catch(()=>{estado.textContent='El mensaje no se envió. Inténtalo de nuevo.';if(!texto.value)texto.value=t});
 };
-document.querySelectorAll('#chat-emojis button').forEach(b=>b.onclick=()=>{texto.value+=b.textContent;texto.focus()});
+function ajustarTexto(){texto.style.height='auto';texto.style.height=Math.min(texto.scrollHeight,120)+'px'}
+texto.addEventListener('input',ajustarTexto);
+texto.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(pointer:coarse)').matches){e.preventDefault();$('#chat-enviar').requestSubmit()}});
+document.querySelectorAll('#chat-emojis button').forEach(b=>b.onclick=()=>{texto.value+=b.textContent;ajustarTexto();texto.focus()});
 $('#chat-caras').onclick=()=>{$('#chat-emojis').hidden=!$('#chat-emojis').hidden};
 $('#chat-salir').onclick=()=>signOut(auth);
 $('nav [data-ir="sec-chat"]').addEventListener('click',()=>setTimeout(bajar,50));
