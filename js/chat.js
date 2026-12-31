@@ -149,16 +149,21 @@ texto.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedi
 document.querySelectorAll('#chat-emojis button').forEach(b=>b.onclick=()=>{texto.value+=b.textContent;ajustarTexto();texto.focus()});
 $('#chat-caras').onclick=()=>{$('#chat-emojis').hidden=!$('#chat-emojis').hidden};
 $('#chat-salir').onclick=()=>signOut(auth);
+$('#chat-volver').onclick=()=>document.querySelector('nav .marca').click();
 $('nav [data-ir="sec-chat"]').addEventListener('click',()=>setTimeout(bajar,50));
 
 /* Tamaño del chat = lo que realmente se ve (también con el teclado abierto en el celular) */
 const vv=window.visualViewport,sec=$('#sec-chat');
 function ajustarChat(){
-  if(!sec.classList.contains('dentro')||sec.hidden)return;
+  if(!sec.classList.contains('dentro')||sec.hidden){sec._ini=false;if(sec.classList.contains('anima'))sec.classList.remove('anima');return}
+  if(sec._anim)return;
   const alto=vv?vv.height:innerHeight,arriba=vv?vv.offsetTop:0;
-  const top=Math.round($('nav').getBoundingClientRect().bottom+8);
-  sec.style.setProperty('--chat-top',top+'px');
-  sec.style.setProperty('--chat-h',Math.max(200,arriba+alto-top)+'px');
+  const poner=top=>{sec.style.setProperty('--chat-top',top+'px');sec.style.setProperty('--chat-h',Math.max(200,arriba+alto-top)+'px')};
+  if(!sec._ini){ /* al entrar: nace donde estaba la barra y sube mientras la barra se esconde */
+    sec._ini=true;sec._anim=true;poner(Math.max(60,Math.round($('nav').getBoundingClientRect().bottom+8)));
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{sec.classList.add('anima');poner(0);setTimeout(()=>{sec.classList.remove('anima');sec._anim=false;ajustarChat()},600)}));
+    return}
+  poner(0);
   if(document.activeElement===texto)bajar();
 }
 if(vv){vv.addEventListener('resize',ajustarChat);vv.addEventListener('scroll',ajustarChat)}
